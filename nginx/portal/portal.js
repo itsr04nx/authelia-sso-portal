@@ -150,6 +150,15 @@
       isAllowed: (u) => u.isAdmin || u.groups.includes('myai') || u.groups.includes('app-myai') || u.groups.includes('users') || u.groups.includes('ai') || u.groups.includes('ai-dev-core') || u.groups.includes('apps-all')
     },
     {
+      id: 'repo',
+      name: 'Repo Explorer',
+      url: 'https://repo.rohan.run.place/',
+      subdomain: 'repo.rohan.run.place',
+      category: 'Development',
+      logo: '/portal/icons/repo.svg',
+      isAllowed: (u) => u.isAdmin || u.groups.includes('repo') || u.groups.includes('app-repo') || u.groups.includes('ai-dev-core') || u.groups.includes('apps-all')
+    },
+    {
       id: 'ai',
       name: 'Firm AI Gateway',
       url: 'https://ai.rohan.run.place/',
