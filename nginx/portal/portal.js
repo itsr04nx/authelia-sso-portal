@@ -767,9 +767,222 @@
     });
   }
 
+  // 4b. ACTIVE SESSIONS CARD (/settings/two-factor-authentication & /settings/security)
+  function sessDeviceIcon(type) {
+    if (type === 'mobile') {
+      return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg>';
+    }
+    if (type === 'tablet') {
+      return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect><line x1="12" x2="12.01" y1="18" y2="18"></line></svg>';
+    }
+    if (type === 'cli') {
+      return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" x2="20" y1="19" y2="19"></line></svg>';
+    }
+    if (type === 'desktop') {
+      return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg>';
+    }
+    return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>';
+  }
+
+  function sessRelTime(ts) {
+    if (!ts) return '—';
+    const diff = Math.max(0, Math.floor(Date.now() / 1000 - Number(ts)));
+    if (diff < 45) return 'Just now';
+    if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+    if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+    return Math.floor(diff / 86400) + 'd ago';
+  }
+
+  function sessTtlLabel(sec) {
+    if (!sec || sec <= 0) return '—';
+    const d = Math.floor(sec / 86400);
+    const h = Math.floor((sec % 86400) / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    if (d > 0) return 'in ' + d + 'd' + (h ? ' ' + h + 'h' : '');
+    if (h > 0) return 'in ' + h + 'h' + (m ? ' ' + m + 'm' : '');
+    return 'in ' + Math.max(1, m) + 'm';
+  }
+
+  let __sessPendingRevoke = null;
+  let __sessPendingOthers = false;
+  let __sessBanner = null;
+  let __sessData = null;
+  let __sessLoading = false;
+
+  function renderSessionsCardInner(card) {
+    const I_PIN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>';
+    const I_GLOBE = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>';
+    const I_CLK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
+    const I_CAL = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2"></rect><line x1="16" x2="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>';
+    const I_EXP = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg>';
+    const I_APP = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg>';
+    const I_REF = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>';
+
+    const list = (__sessData && __sessData.sessions) || [];
+    const othersCount = list.filter((s) => !s.is_current).length;
+
+    const othersBtn = othersCount > 0 ? (
+      __sessPendingOthers
+        ? '<button type="button" class="sess-btn sess-btn-confirm" data-act="confirm-others">Confirm sign out (' + othersCount + ')</button><button type="button" class="sess-btn" data-act="cancel-others">Cancel</button>'
+        : '<button type="button" class="sess-btn sess-btn-danger" data-act="ask-others">Sign out others (' + othersCount + ')</button>'
+    ) : '';
+
+    const bannerHtml = __sessBanner
+      ? '<div class="sess-banner ' + (__sessBanner.ok ? 'sess-banner-ok' : 'sess-banner-err') + '">' + escapeHtml(__sessBanner.msg) + '</div>'
+      : '';
+
+    let bodyHtml = '';
+    if (__sessLoading && !__sessData) {
+      bodyHtml = '<div class="sess-empty">Loading active sessions…</div>';
+    } else if (!list.length) {
+      bodyHtml = '<div class="sess-empty">No active sessions recorded yet. Refresh after signing in.</div>';
+    } else {
+      bodyHtml = list.map((s) => {
+        const iconCls = s.is_current ? 'sess-icon sess-icon-current' : ('sess-icon sess-icon-' + escapeHtml(s.device_type || 'unknown'));
+        const ccHtml = s.country_code ? '<span class="sess-cc">' + escapeHtml(s.country_code) + '</span>' : '';
+        const ispTitle = s.isp ? ' title="' + escapeHtml(s.isp) + '"' : '';
+        const revBtn = s.is_current ? '' : (
+          __sessPendingRevoke === s.id
+            ? '<div class="sess-actions"><button type="button" class="sess-btn sess-btn-confirm" data-act="confirm-rev" data-id="' + escapeHtml(s.id) + '">Confirm</button><button type="button" class="sess-btn" data-act="cancel-rev">Cancel</button></div>'
+            : '<button type="button" class="sess-btn sess-btn-danger" data-act="ask-rev" data-id="' + escapeHtml(s.id) + '">Revoke</button>'
+        );
+        return (
+          '<div class="sess-item ' + (s.is_current ? 'sess-item-current' : '') + '">' +
+            '<div class="' + iconCls + '" title="' + escapeHtml(s.device_type || 'device') + '">' + sessDeviceIcon(s.device_type) + '</div>' +
+            '<div class="sess-body">' +
+              '<div class="sess-top">' +
+                '<div class="sess-device-line">' +
+                  '<span class="sess-device-name">' + escapeHtml(s.device_label || 'Unknown Device') + '</span>' +
+                  (s.is_current ? '<span class="sess-pill sess-pill-current">● This device</span>' : '') +
+                  '<span class="sess-pill">' + escapeHtml(s.device_type || 'unknown') + '</span>' +
+                '</div>' +
+                revBtn +
+              '</div>' +
+              '<div class="sess-meta">' +
+                '<div class="sess-meta-row" title="' + escapeHtml(s.location || '') + '">' + I_PIN + '<span>' + escapeHtml(s.location || 'Unknown location') + '</span>' + ccHtml + '</div>' +
+                '<div class="sess-meta-row"' + ispTitle + '>' + I_GLOBE + '<span class="sess-ip">' + escapeHtml(s.ip || 'Unknown') + '</span></div>' +
+                '<div class="sess-meta-row" title="Last active: ' + escapeHtml(humanTimestamp(s.last_seen_at)) + '">' + I_CLK + '<span>Active ' + escapeHtml(sessRelTime(s.last_seen_at)) + ' · ' + escapeHtml(humanTimestamp(s.last_seen_at)) + '</span></div>' +
+                '<div class="sess-meta-row" title="Signed in: ' + escapeHtml(humanTimestamp(s.created_at)) + '">' + I_CAL + '<span>Since ' + escapeHtml(humanTimestamp(s.created_at)) + '</span></div>' +
+                '<div class="sess-meta-row">' + I_EXP + '<span>Expires ' + escapeHtml(sessTtlLabel(s.ttl_sec)) + '</span></div>' +
+                '<div class="sess-meta-row" title="' + escapeHtml(s.user_agent || '') + '">' + I_APP + '<span>' + escapeHtml(s.last_host || 'auth.rohan.run.place') + '</span></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    card.innerHTML =
+      '<div class="sess-head">' +
+        '<div>' +
+          '<div class="sess-title-row">' +
+            '<h3 class="sess-title">Active Sessions</h3>' +
+            '<span class="sess-count-pill">' + list.length + ' active</span>' +
+          '</div>' +
+          '<p class="sess-subtitle">Devices currently signed in to your Rohan Run Place account.</p>' +
+        '</div>' +
+        '<div class="sess-actions">' +
+          '<button type="button" class="sess-btn" data-act="refresh"' + (__sessLoading ? ' disabled' : '') + '>' + I_REF + 'Refresh</button>' +
+          othersBtn +
+        '</div>' +
+      '</div>' +
+      bannerHtml +
+      '<div class="sess-list">' + bodyHtml + '</div>' +
+      '<div class="sess-foot">' +
+        '<span>Locations are derived from IP address.</span>' +
+        '<span>Revoking invalidates the session immediately across all apps.</span>' +
+      '</div>';
+
+    card.querySelectorAll('button[data-act]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const act = btn.dataset.act;
+        const id = btn.dataset.id || '';
+        if (act === 'refresh') { __sessBanner = null; await fetchSessions(card); return; }
+        if (act === 'ask-rev') { __sessPendingRevoke = id; __sessPendingOthers = false; renderSessionsCardInner(card); return; }
+        if (act === 'cancel-rev') { __sessPendingRevoke = null; renderSessionsCardInner(card); return; }
+        if (act === 'ask-others') { __sessPendingOthers = true; __sessPendingRevoke = null; renderSessionsCardInner(card); return; }
+        if (act === 'cancel-others') { __sessPendingOthers = false; renderSessionsCardInner(card); return; }
+        if (act === 'confirm-rev' && id) {
+          btn.disabled = true;
+          try {
+            const res = await fetch('/portal/api/sessions/' + encodeURIComponent(id), { method: 'DELETE', credentials: 'same-origin' });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(out.error || ('HTTP ' + res.status));
+            __sessPendingRevoke = null;
+            __sessBanner = { ok: true, msg: 'Session revoked immediately.' };
+            if (out.revoked_current) { window.location.href = '/'; return; }
+            await fetchSessions(card);
+          } catch (e) {
+            __sessBanner = { ok: false, msg: 'Could not revoke session: ' + e.message };
+            renderSessionsCardInner(card);
+          }
+          return;
+        }
+        if (act === 'confirm-others') {
+          btn.disabled = true;
+          try {
+            const res = await fetch('/portal/api/sessions/revoke-others', { method: 'POST', credentials: 'same-origin' });
+            const out = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(out.error || ('HTTP ' + res.status));
+            __sessPendingOthers = false;
+            __sessBanner = { ok: true, msg: 'Signed out ' + (out.revoked_count || 0) + ' other session(s).' };
+            await fetchSessions(card);
+          } catch (e) {
+            __sessBanner = { ok: false, msg: 'Could not revoke sessions: ' + e.message };
+            renderSessionsCardInner(card);
+          }
+        }
+      });
+    });
+  }
+
+  async function fetchSessions(card) {
+    __sessLoading = true;
+    renderSessionsCardInner(card);
+    try {
+      const res = await fetch('/portal/api/sessions', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      __sessData = await res.json();
+    } catch (e) {
+      __sessBanner = { ok: false, msg: 'Unable to load sessions: ' + e.message };
+    } finally {
+      __sessLoading = false;
+      const live = document.getElementById('sec-sessions-card');
+      if (live) renderSessionsCardInner(live);
+    }
+  }
+
+  function injectSessionsCard() {
+    const path = window.location.pathname || '';
+    if (!path.startsWith('/settings/two-factor') && !path.startsWith('/settings/security')) {
+      const old = document.getElementById('sec-sessions-card');
+      if (old) old.remove();
+      return;
+    }
+    if (document.getElementById('sec-sessions-card')) return;
+    const idCard = document.getElementById('sec-identity-card');
+    const secCard = (document.getElementById('change-password-button') || {}).closest && document.getElementById('change-password-button').closest('[data-slot="card"]');
+    const main = document.querySelector('main') || document.querySelector('[role="main"]') || (idCard && idCard.parentElement) || document.body;
+    const card = document.createElement('section');
+    card.id = 'sec-sessions-card';
+    card.className = 'sec-sessions-card';
+    card.setAttribute('aria-label', 'Active sessions');
+    if (secCard && secCard.parentElement) {
+      secCard.parentElement.insertBefore(card, secCard.nextSibling);
+    } else if (idCard && idCard.parentElement) {
+      idCard.parentElement.appendChild(card);
+    } else if (main) {
+      main.appendChild(card);
+    } else {
+      return;
+    }
+    fetchSessions(card);
+  }
+
   function enhanceSettingsPage() {
     function runSettingsEnhancements() {
       injectIdentityCard();
+      injectSessionsCard();
       // 1. Top nav Back button
       const nav = document.querySelector('nav.fixed.top-0');
       if (nav && !document.getElementById('btn-settings-portal-back')) {
