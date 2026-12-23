@@ -2,12 +2,52 @@
 (function () {
   'use strict';
 
+  function readPortalThemeCookie() {
+    const m = document.cookie.match(/(?:^|;\s*)rui_theme=(dark|light)(?:;|$)/);
+    return m ? m[1] : null;
+  }
+  function writePortalThemeCookie(t) {
+    const h = location.hostname || '';
+    const d = (h.endsWith('.rohan.run.place') || h === 'rohan.run.place') ? '; Domain=.rohan.run.place' : '';
+    const sec = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `rui_theme=${t}; Path=/; Max-Age=31536000; SameSite=Lax${d}${sec}`;
+  }
+  function getPreferredPortalTheme() {
+    let saved = readPortalThemeCookie();
+    if (!saved) {
+      try { saved = localStorage.getItem('rui-theme'); } catch (_) {}
+    }
+    if (saved === 'dark' || saved === 'light') return saved;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  function applyPortalTheme(t) {
+    const mode = (t === 'dark') ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', mode);
+    if (document.body) document.body.setAttribute('data-theme', mode);
+    try { localStorage.setItem('rui-theme', mode); } catch (_) {}
+    writePortalThemeCookie(mode);
+    const btn = document.getElementById('portal-theme-btn');
+    if (btn) {
+      const sun = btn.querySelector('.pt-sun');
+      const moon = btn.querySelector('.pt-moon');
+      const lbl = btn.querySelector('.pt-lbl');
+      if (sun) sun.style.display = mode === 'dark' ? 'inline-block' : 'none';
+      if (moon) moon.style.display = mode === 'dark' ? 'none' : 'inline-block';
+      if (lbl) lbl.textContent = mode === 'dark' ? 'Light' : 'Dark';
+      btn.setAttribute('title', mode === 'dark' ? 'Switch to Light mode' : 'Switch to Matte Black dark mode');
+      btn.setAttribute('aria-label', btn.getAttribute('title'));
+    }
+  }
+  applyPortalTheme(getPreferredPortalTheme());
+
+
   const BRAND_NAME = 'Rohan Run Place';
 
   const BASE_APPS = [
     {
       id: 'myapps',
       name: 'MyApps',
+      keywords: 'MyApps workspace',
       url: 'https://myapps.rohan.run.place/',
       subdomain: 'myapps.rohan.run.place',
       category: 'Development',
@@ -16,7 +56,8 @@
     },
     {
       id: 'portainer',
-      name: 'Portainer CE',
+      name: 'Portainer',
+      keywords: 'Portainer CE containers docker',
       url: 'https://portainer.rohan.run.place/',
       subdomain: 'portainer.rohan.run.place',
       category: 'Infrastructure',
@@ -25,7 +66,8 @@
     },
     {
       id: 'firewall',
-      name: 'Firewall & Traffic Limiter',
+      name: 'Firewall',
+      keywords: 'Firewall Traffic Limiter AdGuard DNS',
       url: 'https://firewall.rohan.run.place/',
       subdomain: 'firewall.rohan.run.place',
       category: 'Infrastructure',
@@ -34,7 +76,8 @@
     },
     {
       id: 'offboarding',
-      name: 'User Administration',
+      name: 'Admin',
+      keywords: 'User Administration offboarding',
       url: 'https://auth.rohan.run.place/admin/offboarding',
       subdomain: 'auth.rohan.run.place',
       category: 'Infrastructure',
@@ -43,7 +86,8 @@
     },
     {
       id: 'metrics',
-      name: 'Cluster Metrics',
+      name: 'Metrics',
+      keywords: 'Cluster Metrics Netdata',
       url: 'https://metrics.rohan.run.place/',
       subdomain: 'metrics.rohan.run.place',
       category: 'Infrastructure',
@@ -52,7 +96,8 @@
     },
     {
       id: 'status',
-      name: 'System Status',
+      name: 'Status',
+      keywords: 'System Status Uptime Kuma',
       url: 'https://status.rohan.run.place/',
       subdomain: 'status.rohan.run.place',
       category: 'Infrastructure',
@@ -61,7 +106,8 @@
     },
     {
       id: 'jobs',
-      name: 'Scheduled Jobs & Audit',
+      name: 'Jobs',
+      keywords: 'Scheduled Jobs Audit cron',
       url: 'https://jobs.rohan.run.place/',
       subdomain: 'jobs.rohan.run.place',
       category: 'Infrastructure',
@@ -71,7 +117,8 @@
     },
     {
       id: 'db',
-      name: 'Firm DB Explorer',
+      name: 'Databases',
+      keywords: 'Firm DB Explorer database sql',
       url: 'https://db.rohan.run.place/',
       subdomain: 'db.rohan.run.place',
       category: 'Infrastructure',
@@ -79,7 +126,8 @@
       isAllowed: (u) => u.isAdmin || u.groups.includes('dba') || u.groups.includes('db') || u.groups.includes('app-db-explorer')},
     {
       id: 'incidents',
-      name: 'Firm Incident Viewer',
+      name: 'Incidents',
+      keywords: 'Firm Incident Viewer alerts',
       url: 'https://incidents.rohan.run.place/',
       subdomain: 'incidents.rohan.run.place',
       category: 'Infrastructure',
@@ -88,7 +136,8 @@
     },
     {
       id: 'internal',
-      name: 'Internal Homelab Hub',
+      name: 'Internal',
+      keywords: 'Internal Homelab Hub docs',
       url: 'https://internal.rohan.run.place/',
       subdomain: 'internal.rohan.run.place',
       category: 'Infrastructure',
@@ -97,7 +146,8 @@
     },
     {
       id: 'goto',
-      name: 'In-House DNS & Gotos',
+      name: 'Gotos',
+      keywords: 'In-House DNS Gotos shortcuts',
       url: 'https://goto.rohan.run.place/gotos',
       subdomain: 'goto.rohan.run.place',
       category: 'Infrastructure',
@@ -106,7 +156,8 @@
     },
     {
       id: 'koel',
-      name: 'Koel Music',
+      name: 'Koel',
+      keywords: 'Koel Music audio',
       url: 'https://koel.rohan.run.place/',
       subdomain: 'koel.rohan.run.place',
       category: 'Media',
@@ -115,7 +166,8 @@
     },
     {
       id: 'paperclip',
-      name: 'Paperclip AI Orchestrator',
+      name: 'Paperclip',
+      keywords: 'Paperclip AI Orchestrator agents',
       url: 'https://paperclip.rohan.run.place/',
       subdomain: 'paperclip.rohan.run.place',
       category: 'AI Tools',
@@ -124,7 +176,10 @@
     },
     {
       id: 'openhands',
-      name: 'OpenHands AI (Maintenance)',
+      name: 'OpenHands',
+      badge: 'Maintenance',
+      badgeClass: 'warn',
+      keywords: 'OpenHands AI Maintenance',
       url: 'https://openhands.rohan.run.place/',
       subdomain: 'openhands.rohan.run.place',
       category: 'AI Tools',
@@ -133,7 +188,8 @@
     },
     {
       id: 'snappymail',
-      name: 'SnappyMail',
+      name: 'Mail',
+      keywords: 'SnappyMail webmail email',
       url: 'https://mail.rohan.run.place/',
       subdomain: 'mail.rohan.run.place',
       category: 'Mail',
@@ -143,6 +199,7 @@
     {
       id: 'myai',
       name: 'MyAI',
+      keywords: 'MyAI copilot chat',
       url: 'https://myai.rohan.run.place/',
       subdomain: 'myai.rohan.run.place',
       category: 'AI Tools',
@@ -151,7 +208,8 @@
     },
     {
       id: 'repo',
-      name: 'Repo Explorer',
+      name: 'Repos',
+      keywords: 'Repo Explorer git code',
       url: 'https://repo.rohan.run.place/',
       subdomain: 'repo.rohan.run.place',
       category: 'Development',
@@ -160,7 +218,8 @@
     },
     {
       id: 'ai',
-      name: 'Firm AI Gateway',
+      name: 'Gateway',
+      keywords: 'Firm AI Gateway router llm',
       url: 'https://ai.rohan.run.place/',
       subdomain: 'ai.rohan.run.place',
       category: 'AI Tools',
@@ -169,7 +228,8 @@
     },
     {
       id: 'opencode',
-      name: 'OpenCode IDE',
+      name: 'OpenCode',
+      keywords: 'OpenCode IDE',
       url: 'https://opencode.rohan.run.place/',
       subdomain: 'opencode.rohan.run.place',
       category: 'Development',
@@ -178,7 +238,10 @@
     },
     {
       id: 'opencode-host',
-      name: 'OpenCode (A1 Host)',
+      name: 'OpenCode',
+      badge: 'Host',
+      badgeClass: 'info',
+      keywords: 'OpenCode A1 Host',
       url: 'https://opencode-host.rohan.run.place/',
       subdomain: 'opencode-host.rohan.run.place',
       category: 'Development',
@@ -187,7 +250,8 @@
     },
     {
       id: 'lldap',
-      name: 'User Directory',
+      name: 'Directory',
+      keywords: 'User Directory LLDAP ldap',
       url: 'https://user.rohan.run.place/',
       subdomain: 'user.rohan.run.place',
       category: 'Identity',
@@ -196,7 +260,8 @@
     },
     {
       id: 'cockpit',
-      name: 'Cockpit Console',
+      name: 'Cockpit',
+      keywords: 'Cockpit Console linux',
       url: 'https://cockpit.rohan.run.place/',
       subdomain: 'cockpit.rohan.run.place',
       category: 'Infrastructure',
@@ -205,7 +270,8 @@
     },
     {
       id: 'mailpit',
-      name: 'Mailpit Testing',
+      name: 'Mailpit',
+      keywords: 'Mailpit Testing smtp',
       url: 'https://mailpit.rohan.run.place/',
       subdomain: 'mailpit.rohan.run.place',
       category: 'Mail',
@@ -258,12 +324,12 @@
             const sub = (targetUrl.includes('//')) ? targetUrl.split('/')[2].split(':')[0] : `${kw}.rohan.run.place`;
             dynamicNewApps.push({
               id: kw,
-              name: g.title || kw.toUpperCase(),
+              name: kw === 'load' ? 'Load' : (g.title || kw.toUpperCase()),
               url: targetUrl,
               subdomain: sub,
               category: g.category || 'Infrastructure',
               description: g.description || '',
-              logo: `/portal/icons/${kw}.svg`,
+              logo: kw === 'load' ? 'https://ui.rohan.run.place/brand/assets/metrics/icon-128.png' : `/portal/icons/${kw}.svg`,
               isAllowed: (u) => {
                 if (u.isAdmin || u.groups.includes('apps-all') || u.groups.includes(kw)) return true;
                 return false;
@@ -1170,10 +1236,8 @@
     portal.innerHTML = `
       <nav class="portal-navbar">
         <div class="portal-brand">
-          <div class="portal-brand-logo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
+          <div class="portal-brand-logo" style="background:transparent!important;border:none!important;padding:0!important;box-shadow:none!important;width:36px;height:36px;">
+            <img src="https://ui.rohan.run.place/brand/assets/auth/icon-128.png" width="36" height="36" alt="Portal" style="display:block;width:36px;height:36px;object-fit:contain;" />
           </div>
           <div class="portal-brand-text">
             <h1>${BRAND_NAME} Portal</h1>
@@ -1192,6 +1256,11 @@
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </a>
+          <button type="button" class="btn-theme-toggle" id="portal-theme-btn" title="Toggle Dark / Light mode" aria-label="Toggle Dark / Light mode">
+            <svg class="pt-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="pt-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span class="pt-lbl">Dark</span>
+          </button>
           <a class="btn-settings" href="/settings" title="2FA & Account Settings">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"/>
@@ -1227,15 +1296,34 @@
             <button class="category-filter-btn" data-cat="Media">Media</button>
             <button class="category-filter-btn" data-cat="Identity">Identity</button>
           </div>
+          <div class="portal-layout-switch" id="portal-layout-switch" role="group" aria-label="Card layout">
+            <button type="button" class="portal-layout-btn" data-layout="grid" title="Grid cards" aria-label="Grid layout" aria-pressed="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button type="button" class="portal-layout-btn" data-layout="tiles" title="Icon launchpad" aria-label="Launchpad icon layout" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="3" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="3" width="4.5" height="4.5" rx="1"/><rect x="3" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="3" y="16.5" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1"/></svg>
+            </button>
+            <button type="button" class="portal-layout-btn" data-layout="list" title="Compact list" aria-label="List layout" aria-pressed="false">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="portal-app-grid" id="portal-app-grid">
+        <div class="portal-app-grid" id="portal-app-grid" data-layout="grid">
           ${allowedApps.map((app) => renderCardHtml(app)).join('')}
         </div>
       </main>
     `;
 
     document.body.appendChild(portal);
+    applyPortalTheme(getPreferredPortalTheme());
+    const ptBtn = document.getElementById('portal-theme-btn');
+    if (ptBtn) {
+      ptBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyPortalTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+    }
     wireWorkspaceCard();
     if (!document.getElementById('firm-copilot-widget-script')) {
       const ws = document.createElement('script');
@@ -1301,10 +1389,76 @@
         applyFilters();
       });
     });
+
+    // Card layout switcher (grid / tiles / list), persisted in localStorage
+    const LAYOUT_KEY = 'portal_card_layout';
+    const gridEl = document.getElementById('portal-app-grid');
+    const layoutBtns = document.querySelectorAll('.portal-layout-btn');
+    function applyLayout(mode) {
+      const m = (mode === 'tiles' || mode === 'list') ? mode : 'grid';
+      if (gridEl) gridEl.setAttribute('data-layout', m);
+      layoutBtns.forEach((b) => {
+        const on = b.dataset.layout === m;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      try { localStorage.setItem(LAYOUT_KEY, m); } catch (_) {}
+    }
+    let savedLayout = 'grid';
+    try { savedLayout = localStorage.getItem(LAYOUT_KEY) || 'grid'; } catch (_) {}
+    applyLayout(savedLayout);
+    layoutBtns.forEach((b) => {
+      b.addEventListener('click', () => applyLayout(b.dataset.layout));
+    });
+
+    // MyApps three-dot dropdown menu toggle
+    const kebabBtn = document.getElementById('ws-kebab-btn');
+    const wsMenu = document.getElementById('ws-dropdown-menu');
+    function closeWsMenu() {
+      if (wsMenu) wsMenu.classList.remove('open');
+      if (kebabBtn) kebabBtn.setAttribute('aria-expanded', 'false');
+      const card = document.querySelector('.app-card-workspace');
+      if (card) card.classList.remove('menu-open');
+    }
+    if (kebabBtn && wsMenu) {
+      kebabBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        const willOpen = !wsMenu.classList.contains('open');
+        if (willOpen) {
+          const r = kebabBtn.getBoundingClientRect();
+          const menuW = 192;
+          if (r.right - menuW < 12) {
+            wsMenu.style.left = '0';
+            wsMenu.style.right = 'auto';
+          } else {
+            wsMenu.style.left = 'auto';
+            wsMenu.style.right = '0';
+          }
+          wsMenu.classList.add('open');
+          kebabBtn.setAttribute('aria-expanded', 'true');
+          const card = document.querySelector('.app-card-workspace');
+          if (card) card.classList.add('menu-open');
+        } else {
+          closeWsMenu();
+        }
+      });
+      wsMenu.addEventListener('click', (ev) => {
+        if (ev.target.closest('.ws-menu-item')) {
+          setTimeout(closeWsMenu, 40);
+        }
+      });
+      document.addEventListener('click', (ev) => {
+        if (!ev.target.closest('.ws-menu-wrap')) closeWsMenu();
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') closeWsMenu();
+      });
+    }
   }
 
   function renderCardHtml(app) {
-    const searchText = `${app.name} ${app.category} ${app.subdomain}`;
+    const searchText = `${app.name} ${app.keywords || ''} ${app.badge || ''} ${app.category} ${app.subdomain}`;
     const icon = `
         <div class="app-icon-wrapper">
           <img class="app-real-logo" src="${escapeHtml(app.logo)}" alt="${escapeHtml(app.name)} logo" loading="lazy" onerror="this.onerror=null;this.src='/portal/icons/lldap.svg';" />
@@ -1314,9 +1468,15 @@
       return `
       <a class="app-card" href="${escapeHtml(app.url)}" target="_blank" rel="noopener noreferrer" data-category="${escapeHtml(app.category)}" data-search-text="${escapeHtml(searchText)}" title="Open ${escapeHtml(app.name)}">
         ${icon}
-        <div class="app-meta">
-          <h2 class="app-name">${escapeHtml(app.name)}</h2>
+        <div class="app-meta app-meta-stack">
+          <div class="app-name-row">
+            <h2 class="app-name">${escapeHtml(app.name)}</h2>
+            ${app.badge ? `<span class="app-card-label app-card-label-${escapeHtml(app.badgeClass || 'warn')}">${escapeHtml(app.badge)}</span>` : ''}
+          </div>
+          <span class="app-list-sub">${escapeHtml(app.subdomain || '')}</span>
         </div>
+        <span class="app-list-cat">${escapeHtml(app.category || '')}</span>
+        <svg class="app-list-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
       </a>
     `;
     }
@@ -1328,36 +1488,49 @@
           <div class="app-meta app-meta-workspace">
             <h2 class="app-name">${escapeHtml(app.name)}</h2>
             <span class="ws-state" data-ws-state="unknown" title="Workspace status"><span class="ws-state-text">checking&hellip;</span></span>
+            <span class="app-list-sub">${escapeHtml(app.subdomain || '')}</span>
           </div>
         </a>
-        <div class="ws-rail" role="group" aria-label="MyApps workspace controls">
-          <button type="button" class="ws-btn ws-icon-btn ws-icon-share" data-ws-action="share" title="Share this workspace" aria-label="Share this workspace">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        <div class="ws-menu-wrap">
+          <button type="button" class="ws-kebab-btn" id="ws-kebab-btn" aria-haspopup="menu" aria-expanded="false" title="More workspace options" aria-label="More workspace options">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>
             </svg>
           </button>
-          <button type="button" class="ws-btn ws-icon-btn ws-icon-pause" data-ws-action="pause" title="Pause the workspace (freezes it, keeps memory)" aria-label="Pause the workspace">
-            <svg class="ws-ico ws-ico-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="10" y1="4" x2="10" y2="20"/><line x1="14" y1="4" x2="14" y2="20"/>
-            </svg>
-            <svg class="ws-ico ws-ico-resume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="6 3 20 12 6 21 6 3"/>
-            </svg>
-          </button>
-          <button type="button" class="ws-btn ws-icon-btn ws-icon-stop" data-ws-action="stop" title="Stop the workspace (frees memory, keeps your files)" aria-label="Stop the workspace">
-            <svg class="ws-ico ws-ico-stop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="5" y="5" width="14" height="14" rx="2"/>
-            </svg>
-            <svg class="ws-ico ws-ico-start" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="6 3 20 12 6 21 6 3"/>
-            </svg>
-          </button>
-          <button type="button" class="ws-btn ws-icon-btn ws-icon-restart" data-ws-action="restart" title="Restart the workspace (fresh desktop and Firefox)" aria-label="Restart the workspace">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
-            </svg>
-          </button>
+          <div class="ws-dropdown-menu" id="ws-dropdown-menu" role="menu" aria-label="MyApps workspace actions">
+            <button type="button" class="ws-btn ws-menu-item ws-icon-share" role="menuitem" data-ws-action="share" title="Share this workspace">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span class="ws-item-label">Share workspace</span>
+            </button>
+            <button type="button" class="ws-btn ws-menu-item ws-icon-pause" role="menuitem" data-ws-action="pause" title="Pause the workspace">
+              <svg class="ws-ico ws-ico-pause" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="10" y1="4" x2="10" y2="20"/><line x1="14" y1="4" x2="14" y2="20"/>
+              </svg>
+              <svg class="ws-ico ws-ico-resume" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"/>
+              </svg>
+              <span class="ws-item-label">Pause</span>
+            </button>
+            <button type="button" class="ws-btn ws-menu-item ws-icon-stop" role="menuitem" data-ws-action="stop" title="Stop the workspace">
+              <svg class="ws-ico ws-ico-stop" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="5" width="14" height="14" rx="2"/>
+              </svg>
+              <svg class="ws-ico ws-ico-start" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="6 3 20 12 6 21 6 3"/>
+              </svg>
+              <span class="ws-item-label">Stop</span>
+            </button>
+            <div class="ws-menu-sep" role="separator"></div>
+            <button type="button" class="ws-btn ws-menu-item ws-icon-restart" role="menuitem" data-ws-action="restart" title="Restart the workspace">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/>
+              </svg>
+              <span class="ws-item-label">Restart</span>
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -1422,6 +1595,7 @@
       pause.title = pauseTitle;
       pause.setAttribute('aria-label', pauseTitle);
       pause.disabled = wsBusy || !(wsState === 'running' || wsState === 'paused');
+      const pl = pause.querySelector('.ws-item-label'); if (pl) pl.textContent = paused ? 'Resume' : 'Pause';
     }
     if (stop) {
       const stopped = wsState !== 'running' && wsState !== 'paused';
@@ -1430,6 +1604,7 @@
       stop.title = stopTitle;
       stop.setAttribute('aria-label', stopTitle);
       stop.disabled = wsBusy;
+      const sl = stop.querySelector('.ws-item-label'); if (sl) sl.textContent = stopped ? 'Start' : 'Stop';
     }
     if (restart) {
       restart.title = 'Restart the workspace (fresh desktop and Firefox)';
