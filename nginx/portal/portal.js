@@ -1411,6 +1411,69 @@
       b.addEventListener('click', () => applyLayout(b.dataset.layout));
     });
 
+    // OpenCode card: for admins (or opencode-host members), show Host vs Workspace picker
+    const canUseOpenCodeHost = !!(user.isAdmin || (Array.isArray(user.groups) && (user.groups.includes('admins') || user.groups.includes('opencode-host') || user.groups.includes('app-opencode-host'))));
+    function openOpenCodePicker() {
+      const prev = document.getElementById('oc-picker-modal');
+      if (prev) prev.remove();
+      const wrap = document.createElement('div');
+      wrap.id = 'oc-picker-modal';
+      wrap.className = 'oc-picker-modal';
+      wrap.innerHTML = `
+        <div class="oc-picker-backdrop" data-oc-close></div>
+        <div class="oc-picker-panel" role="dialog" aria-modal="true" aria-labelledby="oc-picker-title">
+          <div class="oc-picker-head">
+            <div class="oc-picker-brand">
+              <img src="https://ui.rohan.run.place/brand/assets/opencode/icon-128.png" width="32" height="32" alt="OpenCode" />
+              <div>
+                <h2 id="oc-picker-title">Open OpenCode</h2>
+                <p>Choose which OpenCode environment to launch</p>
+              </div>
+            </div>
+            <button type="button" class="oc-picker-close" data-oc-close aria-label="Close">&times;</button>
+          </div>
+          <div class="oc-picker-grid">
+            <a class="oc-picker-opt" href="https://opencode.rohan.run.place/">
+              <img src="https://ui.rohan.run.place/brand/assets/opencode/icon-128.png" width="40" height="40" alt="" />
+              <div class="oc-picker-opt-body">
+                <div class="oc-picker-opt-title">Workspace IDE <span class="oc-pill oc-pill-ws">Sandbox</span></div>
+                <div class="oc-picker-opt-desc">Isolated container workspace at opencode.rohan.run.place</div>
+              </div>
+              <span class="oc-picker-arrow">→</span>
+            </a>
+            <a class="oc-picker-opt" href="https://opencode-host.rohan.run.place/">
+              <img src="https://ui.rohan.run.place/brand/assets/opencode-host/icon-128.png" width="40" height="40" alt="" />
+              <div class="oc-picker-opt-body">
+                <div class="oc-picker-opt-title">A1 Host <span class="oc-pill oc-pill-host">Admin</span></div>
+                <div class="oc-picker-opt-desc">Direct A1 host runner at opencode-host.rohan.run.place</div>
+              </div>
+              <span class="oc-picker-arrow">→</span>
+            </a>
+          </div>
+        </div>`;
+      const close = () => {
+        wrap.remove();
+        document.removeEventListener('keydown', onKey);
+      };
+      const onKey = (e) => { if (e.key === 'Escape') close(); };
+      wrap.addEventListener('click', (e) => {
+        if (e.target.closest('[data-oc-close]')) close();
+      });
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(wrap);
+    }
+    if (canUseOpenCodeHost) {
+      const ocCard = document.querySelector('.app-card[href*="opencode.rohan.run.place"]');
+      if (ocCard) {
+        ocCard.addEventListener('click', (ev) => {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+          ev.preventDefault();
+          ev.stopPropagation();
+          openOpenCodePicker();
+        });
+      }
+    }
+
     // MyApps three-dot dropdown menu toggle
     const kebabBtn = document.getElementById('ws-kebab-btn');
     const wsMenu = document.getElementById('ws-dropdown-menu');

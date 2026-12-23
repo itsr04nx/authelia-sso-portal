@@ -3685,3 +3685,82 @@ html[data-theme="light"] #rohan-homelab-portal {
 html[data-theme="dark"] #rohan-homelab-portal .portal-content {
   background: transparent !important;
 }
+
+
+/* OpenCode Host vs Workspace Picker Modal (Light + Matte Black) */
+.oc-picker-modal {
+  position: fixed; inset: 0; z-index: 2147482800;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.oc-picker-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+}
+.oc-picker-panel {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 460px;
+  background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  padding: 18px;
+}
+.oc-picker-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 14px;
+}
+.oc-picker-brand { display: flex; align-items: center; gap: 12px; }
+.oc-picker-brand h2 { margin: 0; font-size: 16px; font-weight: 700; color: #0f172a; }
+.oc-picker-brand p { margin: 2px 0 0; font-size: 12px; color: #64748b; }
+.oc-picker-close {
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1px solid #e2e8f0; background: #f8fafc; color: #475569;
+  font-size: 18px; line-height: 1; cursor: pointer;
+}
+.oc-picker-close:hover { background: #e2e8f0; color: #0f172a; }
+.oc-picker-grid { display: flex; flex-direction: column; gap: 10px; }
+.oc-picker-opt {
+  display: flex; align-items: center; gap: 12px; padding: 13px 14px;
+  border: 1px solid #e2e8f0; border-radius: 12px;
+  background: #f8fafc; text-decoration: none; color: inherit;
+  transition: border-color 140ms ease, background 140ms ease, transform 120ms ease;
+}
+.oc-picker-opt:hover {
+  border-color: #2563eb; background: #eff6ff; transform: translateY(-1px);
+}
+.oc-picker-opt img { flex-shrink: 0; border-radius: 9px; object-fit: contain; }
+.oc-picker-opt-body { min-width: 0; flex: 1; }
+.oc-picker-opt-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700; color: #0f172a;
+}
+.oc-picker-opt-desc { font-size: 11.5px; color: #64748b; margin-top: 2px; }
+.oc-picker-arrow { font-size: 16px; color: #64748b; font-weight: 600; }
+.oc-pill {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.oc-pill-ws { background: #dbeafe; color: #1d4ed8; }
+.oc-pill-host { background: #fef3c7; color: #b45309; }
+
+html[data-theme="dark"] .oc-picker-backdrop { background: rgba(0, 0, 0, 0.72); }
+html[data-theme="dark"] .oc-picker-panel {
+  background: #0c0c10; border-color: #22222c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+html[data-theme="dark"] .oc-picker-brand h2,
+html[data-theme="dark"] .oc-picker-opt-title { color: #f4f4f6; }
+html[data-theme="dark"] .oc-picker-brand p,
+html[data-theme="dark"] .oc-picker-opt-desc,
+html[data-theme="dark"] .oc-picker-arrow { color: #8a8a98; }
+html[data-theme="dark"] .oc-picker-close {
+  background: #141419; border-color: #262632; color: #c2c2cc;
+}
+html[data-theme="dark"] .oc-picker-close:hover { background: #1e1e29; color: #f4f4f6; }
+html[data-theme="dark"] .oc-picker-opt {
+  background: #141419; border-color: #242430;
+}
+html[data-theme="dark"] .oc-picker-opt:hover {
+  background: #1a1a24; border-color: #3b82f6;
+}
+html[data-theme="dark"] .oc-pill-ws { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+html[data-theme="dark"] .oc-pill-host { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
