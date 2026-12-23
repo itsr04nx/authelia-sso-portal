@@ -11,7 +11,7 @@
       url: 'https://myapps.rohan.run.place/',
       subdomain: 'myapps.rohan.run.place',
       category: 'Development',
-      logo: 'https://ui.rohan.run.place/brand/assets/myapps/icon-128.png',
+      logo: '/portal/icons/myapps.svg',
       isAllowed: (u) => u.isAdmin || u.groups.includes('apps-all') || u.groups.includes('ai-dev-core') || u.groups.includes('myapps') || u.groups.includes('app-myapps') || u.groups.includes('browser') || u.groups.includes('app-browser')
     },
     {
