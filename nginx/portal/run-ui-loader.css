@@ -95,5 +95,17 @@ td .rui-skel { height: 14px; border-radius: 6px; }
 @media (prefers-reduced-motion: reduce) {
   .rui-ld-bar, .rui-ld-ring { animation: none; }
   .rui-skel::after { animation: none; }
-  .rui-ld-bar { opacity: 1; }
+}
+
+
+/* Matte Black / Space Dark overlay override */
+html[data-theme="dark"] .rui-ld-overlay {
+  background: rgba(5, 5, 7, 0.88);
+}
+html[data-theme="dark"] .rui-ld-ring {
+  border-color: #22222c;
+  border-top-color: #3b82f6;
+}
+html[data-theme="dark"] .rui-ld-label {
+  color: #a1a1aa;
 }
