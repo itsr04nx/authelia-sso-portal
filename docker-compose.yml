@@ -126,6 +126,7 @@ services:
       - ./data/dms/mail-state:/var/mail-state
       - ./data/dms/mail-logs:/var/log/mail
       - ./data/dms/config:/tmp/docker-mailserver
+      - ./data/dms/logrotate-maillog:/etc/logrotate.d/maillog:ro
       - ./nginx/ssl:/etc/letsencrypt:ro
     cap_add:
       - NET_ADMIN
