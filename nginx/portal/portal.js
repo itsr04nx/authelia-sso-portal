@@ -11,7 +11,7 @@
       url: 'https://myapps.rohan.run.place/',
       subdomain: 'myapps.rohan.run.place',
       category: 'Development',
-      logo: '/portal/icons/myapps.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/myapps/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('apps-all') || u.groups.includes('ai-dev-core') || u.groups.includes('myapps') || u.groups.includes('app-myapps') || u.groups.includes('browser') || u.groups.includes('app-browser')
     },
     {
@@ -29,7 +29,7 @@
       url: 'https://firewall.rohan.run.place/',
       subdomain: 'firewall.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/firewall.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/firewall/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('firewall') || u.groups.includes('app-firewall')
     },
     {
@@ -38,7 +38,7 @@
       url: 'https://auth.rohan.run.place/admin/offboarding',
       subdomain: 'auth.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/firewall.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/user/icon-128.png',
       isAllowed: (u) => u.isAdmin
     },
     {
@@ -47,7 +47,7 @@
       url: 'https://metrics.rohan.run.place/',
       subdomain: 'metrics.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/metrics.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/metrics/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('metrics') || u.groups.includes('app-metrics')
     },
     {
@@ -56,7 +56,7 @@
       url: 'https://status.rohan.run.place/',
       subdomain: 'status.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/status.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/status/icon-128.png',
       isAllowed: () => true
     },
     {
@@ -65,7 +65,7 @@
       url: 'https://jobs.rohan.run.place/',
       subdomain: 'jobs.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/status.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/jobs/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('jobs') || u.groups.includes('app-jobs')
     
     },
@@ -75,7 +75,7 @@
       url: 'https://db.rohan.run.place/',
       subdomain: 'db.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/db.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/db/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('dba') || u.groups.includes('db') || u.groups.includes('app-db-explorer')},
     {
       id: 'incidents',
@@ -83,7 +83,7 @@
       url: 'https://incidents.rohan.run.place/',
       subdomain: 'incidents.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/incidents.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/incidents/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('internal') || u.groups.includes('incidents') || u.groups.includes('app-incidents') || u.groups.includes('apps-all')
     },
     {
@@ -92,7 +92,7 @@
       url: 'https://internal.rohan.run.place/',
       subdomain: 'internal.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/internal.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/internal/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('internal') || u.groups.includes('app-internal-hub') || u.groups.includes('apps-all')
     },
     {
@@ -101,7 +101,7 @@
       url: 'https://goto.rohan.run.place/gotos',
       subdomain: 'goto.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/goto.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/goto/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('goto') || u.groups.includes('app-gotos') || u.groups.includes('apps-all')
     },
     {
@@ -110,7 +110,7 @@
       url: 'https://koel.rohan.run.place/',
       subdomain: 'koel.rohan.run.place',
       category: 'Media',
-      logo: '/portal/icons/koel.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/koel/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('koel') || u.groups.includes('app-koel') || u.groups.includes('ai-dev-core') || u.groups.includes('apps-all')
     },
     {
@@ -119,7 +119,7 @@
       url: 'https://paperclip.rohan.run.place/',
       subdomain: 'paperclip.rohan.run.place',
       category: 'AI Tools',
-      logo: '/portal/icons/paperclip.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/paperclip/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('paperclip') || u.groups.includes('app-paperclip') || u.groups.includes('ai') || u.groups.includes('ai-dev-core') || u.groups.includes('apps-all')
     },
     {
@@ -128,7 +128,7 @@
       url: 'https://openhands.rohan.run.place/',
       subdomain: 'openhands.rohan.run.place',
       category: 'AI Tools',
-      logo: '/portal/icons/openhands.png',
+      logo: 'https://ui.rohan.run.place/brand/assets/openhands/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('ai-dev-core') || u.groups.includes('openhands') || u.groups.includes('app-openhands') || u.groups.includes('apps-all')
     },
     {
@@ -137,7 +137,7 @@
       url: 'https://mail.rohan.run.place/',
       subdomain: 'mail.rohan.run.place',
       category: 'Mail',
-      logo: '/portal/icons/snappymail.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/mail/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('mail') || u.groups.includes('mail-all') || u.groups.includes('webmail') || u.groups.includes('app-webmail') || u.groups.includes('users') || u.groups.includes('ai-dev-core') || u.groups.includes('apps-all')
     },
     {
@@ -146,7 +146,7 @@
       url: 'https://myai.rohan.run.place/',
       subdomain: 'myai.rohan.run.place',
       category: 'AI Tools',
-      logo: '/portal/icons/myai.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/myai/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('myai') || u.groups.includes('app-myai') || u.groups.includes('users') || u.groups.includes('ai') || u.groups.includes('ai-dev-core') || u.groups.includes('apps-all')
     },
     {
@@ -155,7 +155,7 @@
       url: 'https://repo.rohan.run.place/',
       subdomain: 'repo.rohan.run.place',
       category: 'Development',
-      logo: '/portal/icons/repo.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/repo/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('repo') || u.groups.includes('app-repo') || u.groups.includes('ai-dev-core') || u.groups.includes('apps-all')
     },
     {
@@ -164,7 +164,7 @@
       url: 'https://ai.rohan.run.place/',
       subdomain: 'ai.rohan.run.place',
       category: 'AI Tools',
-      logo: '/portal/icons/opencode.png',
+      logo: 'https://ui.rohan.run.place/brand/assets/ai-gateway/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('ai') || u.groups.includes('app-ai-gateway') || u.groups.includes('ai-dev-core') || u.groups.includes('apps-all')
     },
     {
@@ -173,7 +173,7 @@
       url: 'https://opencode.rohan.run.place/',
       subdomain: 'opencode.rohan.run.place',
       category: 'Development',
-      logo: '/portal/icons/opencode.png',
+      logo: 'https://ui.rohan.run.place/brand/assets/opencode/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('ai-dev-core') || u.groups.includes('opencode') || u.groups.includes('app-opencode') || u.groups.includes('apps-all')
     },
     {
@@ -182,7 +182,7 @@
       url: 'https://opencode-host.rohan.run.place/',
       subdomain: 'opencode-host.rohan.run.place',
       category: 'Development',
-      logo: '/portal/icons/opencode.png',
+      logo: 'https://ui.rohan.run.place/brand/assets/opencode-host/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('admins') || u.groups.includes('opencode-host') || u.groups.includes('app-opencode-host') || u.groups.includes('apps-all')
     },
     {
@@ -191,7 +191,7 @@
       url: 'https://user.rohan.run.place/',
       subdomain: 'user.rohan.run.place',
       category: 'Identity',
-      logo: '/portal/icons/lldap.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/user/icon-128.png',
       isAllowed: () => true
     },
     {
@@ -200,7 +200,7 @@
       url: 'https://cockpit.rohan.run.place/',
       subdomain: 'cockpit.rohan.run.place',
       category: 'Infrastructure',
-      logo: '/portal/icons/cockpit.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/cockpit/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('cockpit') || u.groups.includes('app-cockpit')
     },
     {
@@ -209,7 +209,7 @@
       url: 'https://mailpit.rohan.run.place/',
       subdomain: 'mailpit.rohan.run.place',
       category: 'Mail',
-      logo: '/portal/icons/mailpit.svg',
+      logo: 'https://ui.rohan.run.place/brand/assets/mailpit/icon-128.png',
       isAllowed: (u) => u.isAdmin || u.groups.includes('mailpit') || u.groups.includes('app-mailpit') || u.groups.includes('apps-all')
     }
   ];
