@@ -3764,3 +3764,242 @@ html[data-theme="dark"] .oc-picker-opt:hover {
 }
 html[data-theme="dark"] .oc-pill-ws { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
 html[data-theme="dark"] .oc-pill-host { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+
+/* ==========================================================================
+   Muse dark-login fix 2026-12-29
+   Root cause: the earlier dark block (~line 3617) used low-specificity
+   selectors (html[data-theme="dark"] input / [data-slot="card"]) that lose
+   to the light theme's ID-scoped !important rules
+   (#first-factor-stage > div.mx-auto, .flex-col.items-stretch,
+   #first-factor-stage input[...], #passkey-sign-in-button), so in dark mode
+   the page/text went dark but card + form panel + inputs stayed white.
+   Fix: mirror the light selectors prefixed with html[data-theme="dark"]
+   (higher specificity, later in file, !important). Light mode untouched.
+   Tokens: \"<redacted>\"
+   borderHover #323240 text #f4f4f6 muted #8a8a98 primary #3b82f6
+   ========================================================================== */
+
+/* Native controls / scrollbars + remaining Authelia vars */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  color-scheme: dark !important;
+  --accent: #141419 !important;
+  --accent-foreground: #93c5fd !important;
+  --ring: #3b82f6 !important;
+  --custom-icon: #60a5fa !important;
+  --divider: #22222c !important;
+  --destructive: #dc2626 !important;
+  --destructive-foreground: #ffffff !important;
+}
+
+/* Ambient backdrop behind login/reset stages: dark wash, no light photo tint */
+html[data-theme="dark"] body:has(#first-factor-stage)::before,
+html[data-theme="dark"] body:has(#reset-password-step1-stage)::before,
+html[data-theme="dark"] body:has(#reset-password-step2-stage)::before {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(20, 20, 25, 0.72) 0%, rgba(5, 5, 7, 0.94) 100%),
+    url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat !important;
+}
+
+/* Split-screen card container */
+html[data-theme="dark"] #first-factor-stage > div.mx-auto,
+html[data-theme="dark"] #reset-password-step1-stage > div.mx-auto,
+html[data-theme="dark"] #reset-password-step2-stage > div.mx-auto,
+html[data-theme="dark"] #second-factor-stage > div.mx-auto {
+  background: #0c0c10 !important;
+  background-color: #0c0c10 !important;
+  border: 1px solid #22222c !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), 0 0 1px rgba(0, 0, 0, 0.8) !important;
+  color: #f4f4f6 !important;
+}
+
+/* Right form panel (was forced white) */
+html[data-theme="dark"] #first-factor-stage .flex-col.items-stretch,
+html[data-theme="dark"] #reset-password-step1-stage .flex-col.items-stretch,
+html[data-theme="dark"] #reset-password-step2-stage .flex-col.items-stretch {
+  background: #0c0c10 !important;
+  background-color: #0c0c10 !important;
+  color: #f4f4f6 !important;
+}
+html[data-theme="dark"] #second-factor-stage {
+  background: #050507 !important;
+  background-color: #050507 !important;
+}
+html[data-theme="dark"] #second-factor-stage .flex-col.items-stretch {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #f4f4f6 !important;
+}
+
+/* Headings / brand / sub-copy */
+html[data-theme="dark"] .salesskip-welcome-title,
+html[data-theme="dark"] #second-factor-stage h4,
+html[data-theme="dark"] #second-factor-stage h5,
+html[data-theme="dark"] #second-factor-stage h6 {
+  color: #f4f4f6 !important;
+}
+html[data-theme="dark"] .salesskip-welcome-sub,
+html[data-theme="dark"] #second-factor-stage p,
+html[data-theme="dark"] #second-factor-stage .text-muted-foreground {
+  color: #8a8a98 !important;
+}
+html[data-theme="dark"] .salesskip-right-brand {
+  color: #60a5fa !important;
+}
+
+/* Labels (incl. floating/remember-me) */
+html[data-theme="dark"] label,
+html[data-theme="dark"] [data-slot="label"],
+html[data-theme="dark"] .text-sm.font-medium {
+  color: #f4f4f6 !important;
+  background-color: transparent !important;
+}
+
+/* Inputs: dark surface, visible border, light typed text */
+html[data-theme="dark"] #first-factor-stage input[type="text"],
+html[data-theme="dark"] #first-factor-stage input[type="password"],
+html[data-theme="dark"] #first-factor-stage input[type="email"],
+html[data-theme="dark"] #reset-password-step1-stage input[type="text"],
+html[data-theme="dark"] #reset-password-step1-stage input[type="email"],
+html[data-theme="dark"] #reset-password-step2-stage input[type="password"],
+html[data-theme="dark"] #second-factor-stage input,
+html[data-theme="dark"] [data-slot="input"],
+html[data-theme="dark"] input[type="text"],
+html[data-theme="dark"] input[type="password"],
+html[data-theme="dark"] input[type="email"] {
+  background-color: #141419 !important;
+  color: #f4f4f6 !important;
+  border: 1px solid #323240 !important;
+  caret-color: #f4f4f6 !important;
+}
+html[data-theme="dark"] #first-factor-stage input:focus,
+html[data-theme="dark"] #reset-password-step1-stage input:focus,
+html[data-theme="dark"] #reset-password-step2-stage input:focus,
+html[data-theme="dark"] [data-slot="input"]:focus,
+html[data-theme="dark"] input:focus {
+  background-color: #141419 !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+  outline: none !important;
+}
+/* Placeholder ~5.2:1 on #141419 */
+html[data-theme="dark"] input::placeholder {
+  color: #8a8a98 !important;
+  opacity: 1 !important;
+}
+/* Browser autofill must not repaint inputs white */
+html[data-theme="dark"] input:-webkit-autofill,
+html[data-theme="dark"] input:-webkit-autofill:hover,
+html[data-theme="dark"] input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f4f4f6 !important;
+  -webkit-box-shadow: 0 0 0 1000px #141419 inset !important;
+  caret-color: #f4f4f6 !important;
+}
+/* Password visibility toggle etc. inside the form */
+html[data-theme="dark"] #first-factor-stage form button[type="button"] svg,
+html[data-theme="dark"] #reset-password-step2-stage form button[type="button"] svg {
+  color: #8a8a98 !important;
+  stroke: #8a8a98 !important;
+}
+
+/* Remember-me checkbox */
+html[data-theme="dark"] input[type="checkbox"] {
+  accent-color: #3b82f6 !important;
+}
+html[data-theme="dark"] [data-slot="checkbox"] {
+  background-color: #141419 !important;
+  border: 1px solid #323240 !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] [data-slot="checkbox"][data-state="checked"] {
+  background-color: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+
+/* Primary sign-in / reset buttons */
+html[data-theme="dark"] #first-factor-stage #sign-in-button,
+html[data-theme="dark"] #reset-password-step1-stage #reset-button,
+html[data-theme="dark"] #reset-password-step2-stage #reset-button {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.30) !important;
+}
+html[data-theme="dark"] #first-factor-stage #sign-in-button:hover,
+html[data-theme="dark"] #reset-password-step1-stage #reset-button:hover,
+html[data-theme="dark"] #reset-password-step2-stage #reset-button:hover {
+  background-color: #2563eb !important;
+}
+
+/* Passkey button: dark surface */
+html[data-theme="dark"] #passkey-sign-in-button {
+  background-color: #141419 !important;
+  color: #f4f4f6 !important;
+  border: 1.5px solid #323240 !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] #passkey-sign-in-button:hover {
+  background-color: #1b1b22 !important;
+  border-color: #3b82f6 !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] #passkey-sign-in-button svg {
+  color: #60a5fa !important;
+  stroke: #60a5fa !important;
+}
+
+/* "OR" separator + dividers */
+html[data-theme="dark"] #first-factor-stage .relative.flex.items-center.py-2 span.uppercase {
+  color: #8a8a98 !important;
+}
+html[data-theme="dark"] #first-factor-stage hr,
+html[data-theme="dark"] #first-factor-stage [data-slot="separator"] {
+  border-color: #22222c !important;
+  background-color: #22222c !important;
+}
+
+/* Forgot-password / form links */
+html[data-theme="dark"] .salesskip-forget-wrap {
+  color: #8a8a98 !important;
+}
+html[data-theme="dark"] .salesskip-click-here,
+html[data-theme="dark"] #first-factor-stage .flex-col.items-stretch a,
+html[data-theme="dark"] #reset-password-step1-stage .flex-col.items-stretch a,
+html[data-theme="dark"] #reset-password-step2-stage .flex-col.items-stretch a {
+  color: #60a5fa !important;
+}
+
+/* Second-factor ghost/secondary buttons */
+html[data-theme="dark"] #second-factor-stage button[variant="ghost"],
+html[data-theme="dark"] #second-factor-stage button.text-muted-foreground {
+  background-color: #141419 !important;
+  color: #f4f4f6 !important;
+  border: 1px solid #323240 !important;
+}
+html[data-theme="dark"] #second-factor-stage button[variant="ghost"]:hover {
+  background-color: #1b1b22 !important;
+  color: #ffffff !important;
+}
+
+/* Same bug class on settings/dialog surfaces reached from login */
+html[data-theme="dark"] main.grow {
+  background-color: #050507 !important;
+  color: #f4f4f6 !important;
+}
+html[data-theme="dark"] [data-slot="card"],
+html[data-theme="dark"] main.grow .bg-card,
+html[data-theme="dark"] .bg-card,
+html[data-theme="dark"] [data-slot="dialog-content"],
+html[data-theme="dark"] [data-slot="sheet-content"],
+html[data-theme="dark"] [data-slot="sheet-content"].bg-background {
+  background-color: #0c0c10 !important;
+  border-color: #22222c !important;
+  color: #f4f4f6 !important;
+}
+html[data-theme="dark"] [data-slot="dialog-title"],
+html[data-theme="dark"] [data-slot="sheet-title"],
+html[data-theme="dark"] [data-slot="sheet-content"] h2 {
+  color: #f4f4f6 !important;
+}
+html[data-theme="dark"] [data-slot="dialog-description"] {
+  color: #8a8a98 !important;
+}
