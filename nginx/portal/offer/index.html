@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:,">
-<title>Your company, on free-tier infrastructure — The $0 Firm</title>
+<title>Your company, on free-tier infrastructure | The $0 Firm</title>
 <meta name="description" content="Zero-licence internal platforms for small teams: SSO, isolated employee workspaces, internal apps, and an AI agent workforce on free-tier cloud.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@ nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,
 
 .hero{padding:64px 0 40px}
 .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:13px;font-family:"IBM Plex Mono",monospace;color:var(--muted)}
-.pill b{color:var(--green)}
+.pill b{color:var(--accent)}
 .hero h1{font-size:clamp(40px,7vw,76px);font-weight:800;margin:22px 0 18px;max-width:16ch}
 .hero h1 .hl{color:var(--accent)}
 .hero .sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:64ch}
@@ -93,8 +93,6 @@ section{padding:60px 0}
 .node.hot{border-color:var(--accent);background:var(--accent-soft)}
 .arrow{align-self:center;font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:20px}
 @media(max-width:820px){.arch-flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
-.term{background:var(--code);color:var(--code-ink);border:1px solid var(--line);border-radius:14px;padding:20px 22px;font-family:"IBM Plex Mono",monospace;font-size:13.5px;line-height:1.9;margin-top:16px;white-space:pre-wrap;word-break:break-word}
-.term .dim{opacity:.55}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -137,7 +135,7 @@ details:last-of-type{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;font-size:17px;padding:20px 4px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:22px;flex:none}
-details[open] summary::after{content:"–"}
+details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);padding:0 4px 22px;max-width:74ch}
 
 /* cta footer */
@@ -151,12 +149,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
 .draft{font-family:"IBM Plex Mono",monospace;font-size:12px;border:1px dashed var(--line);border-radius:8px;padding:6px 10px}
 
 /* ---- visual showcase ---- */
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--green));z-index:50}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:50}
 .hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:560px;background:radial-gradient(600px 300px at 25% 20%,rgba(59,130,246,.28),transparent 65%),radial-gradient(500px 260px at 80% 10%,rgba(61,220,132,.16),transparent 65%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:560px;background:radial-gradient(600px 300px at 25% 20%,rgba(59,130,246,.14),transparent 65%);pointer-events:none}
 .hero .wrap{position:relative}
-.hero h1 .hl{background:linear-gradient(90deg,var(--accent),var(--green),var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
-@keyframes shimmer{to{background-position:200% 0}}
+.hero h1 .hl{color:var(--accent)}
 .marquee{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;padding:14px 0;margin-top:44px}
 .marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 26s linear infinite;font-family:"IBM Plex Mono",monospace;color:var(--muted);font-size:14px;white-space:nowrap}
 .marquee-track b{color:var(--ink);font-weight:500}
@@ -172,7 +169,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
 .mock-body{padding:18px}
 .mock h4{margin:0;font-family:"Plus Jakarta Sans",sans-serif;font-size:16px}
 .badge{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.badge.ok{color:var(--green);border-color:var(--green)}
+.badge.ok{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
 .badge.blue{color:var(--accent);border-color:var(--accent)}
 .portal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
 @media(max-width:560px){.portal-grid{grid-template-columns:1fr 1fr}}
@@ -183,8 +180,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
 .agent-row:last-child{border-bottom:0}
 .agent-row .av{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
 .agent-row small{display:block;color:var(--muted);font-size:12px}
-.dot-live{width:9px;height:9px;border-radius:50%;background:var(--green);margin-left:auto;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 18%,transparent)}
-.dot-idle{background:var(--amber);box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 18%,transparent)}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--accent);margin-left:auto;flex:none}
+.dot-idle{background:var(--muted)}
 .ws-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .ws-screen{border:1px solid var(--line);border-radius:12px;background:linear-gradient(140deg,var(--accent-soft),var(--bg) 60%);padding:20px;min-height:150px}
 .ws-screen .win{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;max-width:340px;box-shadow:var(--shadow)}
@@ -198,15 +195,211 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
 .gw-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
 .gw-cost{font-family:"Plus Jakarta Sans",sans-serif;font-size:30px;font-weight:800}
 .gw-cost span{color:var(--green)}
-.flow-line{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 6;animation:dash 1.4s linear infinite;opacity:.75}
-@keyframes dash{to{stroke-dashoffset:-22}}
-.pulse{animation:pulse 2.2s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+.flow-line{stroke:var(--accent);stroke-width:1.4;fill:none;stroke-dasharray:4 6;opacity:.5}
+
+/* provider favicon logos */
+.prov{display:inline-flex;align-items:center;gap:9px}
+.prov-ico{position:relative;width:24px;height:24px;flex:none;border-radius:7px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.prov-ico img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:contain}
+.prov-fallback{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:700;color:#101016;line-height:1}
+.marquee-track{align-items:center}
+.prov-grid{display:flex;flex-wrap:wrap;gap:9px 20px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--muted)}
+.prov-grid .prov b{color:var(--ink);font-weight:500}
+.ico-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ico-row .prov-ico{width:26px;height:26px;border-radius:8px}
+.gw-node-bg{fill:#fff;stroke:var(--line)}
+.gw-node-letter{fill:#101016;font-size:10px;font-weight:700;font-family:"IBM Plex Mono",monospace}
 @media(prefers-reduced-motion:reduce){
-  .marquee-track,.hero h1 .hl,.flow-line,.pulse{animation:none}
+  .marquee-track{animation:none}
   .reveal{animation:none;opacity:1;transform:none}
 }
+
+/* ===== smooth motion ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1);--ease-soft:cubic-bezier(.33,1,.68,1)}
+html{scroll-padding-top:88px}
+body{overflow-x:clip}
+section{scroll-margin-top:76px;padding:clamp(52px,6vw,76px) 0}
+.wrap{max-width:1160px;padding:0 24px}
+.sec-head{max-width:72ch}
+.sec-head h2{font-size:clamp(30px,4vw,46px)}
+.hero{padding:clamp(52px,6vw,80px) 0 44px}
+.hero h1{font-size:clamp(40px,6vw,72px);max-width:17ch}
+.hero .sub{font-size:clamp(17px,2vw,20px);max-width:64ch}
+.grid{gap:20px}.offers{gap:20px}.showcase{gap:20px}
+#faq details{max-width:1020px}
+.mock.wide svg{display:block;max-width:1040px;margin:0 auto}
+.guarantee{padding:clamp(34px,5vw,56px)}
+
+/* theme cross-fade on every surface */
+body,nav,.card,.mock,.offer,.node,.app,.badge,.btn,.stats,.stat,.arch,.diagram,.guarantee,
+.marquee,.chrome,.prov-ico,.theme-btn,.nav-links a,.pill,.ws-screen,.ws-screen .win,.host-box,
+.sandbox,.arch-stage,details,footer,.step,.agent-row,.quota-track,.cost-bar,.draft,.split .mini{
+  transition:background-color .38s var(--ease-soft),color .38s var(--ease-soft),
+             border-color .38s var(--ease-soft),box-shadow .38s var(--ease-soft)}
+.diagram text,.diagram rect,.diagram path,.diagram circle{transition:fill .38s var(--ease-soft),stroke .38s var(--ease-soft)}
+nav{transition:background-color .38s var(--ease-soft),border-color .38s var(--ease-soft),box-shadow .38s var(--ease-soft)}
+nav.scrolled{box-shadow:0 10px 34px rgba(0,0,0,.28);background:color-mix(in srgb,var(--bg) 94%,transparent)}
+
+/* hero entrance */
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero .pill,.hero h1,.hero .sub,.hero .cta-row,.hero .cta-note,.hero .stats{animation:heroIn .95s var(--ease) both}
+.hero h1{animation-delay:.1s}.hero .sub{animation-delay:.22s}.hero .cta-row{animation-delay:.34s}
+.hero .cta-note{animation-delay:.44s}.hero .stats{animation-delay:.54s}
+.hero .wrap,.hero .marquee{position:relative;z-index:1}
+
+/* reveal on scroll (JS-gated so no-JS and print always show content) */
+@keyframes revealIn{from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}}
+html.js .reveal.in{animation:revealIn .9s var(--ease) backwards}
+@media print{
+  .reveal{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  .quota-bar{width:var(--w)}.cost-bar .seg{width:var(--w)}.cost-flat i{transform:scaleX(1)}
+  #progress,nav .theme-btn{display:none}
+}
+
+/* hover micro-interactions */
+.card,.offer,.mock,.diagram{transition:transform .38s var(--ease),background-color .38s var(--ease-soft),
+  border-color .38s var(--ease-soft),box-shadow .38s var(--ease-soft)}
+html.js .card.reveal.settled:hover,html.js .offer.reveal.settled:hover,
+.card:hover,.offer:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow)}
+.btn{transition:transform .3s var(--ease),background-color .3s var(--ease-soft),
+  border-color .3s var(--ease-soft),box-shadow .3s var(--ease-soft),filter .3s var(--ease-soft)}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.975);transition-duration:.12s}
+.nav-links a{position:relative;transition:color .3s var(--ease-soft),background-color .3s var(--ease-soft)}
+.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;border-radius:2px;
+  background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .38s var(--ease)}
+.nav-links a:not(.nav-cta):hover::after{transform:scaleX(1)}
+.nav-cta{transition:transform .3s var(--ease),filter .3s var(--ease-soft)}
+.nav-cta:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.theme-btn{transition:transform .3s var(--ease),background-color .38s var(--ease-soft),color .38s var(--ease-soft),border-color .38s var(--ease-soft)}
+.theme-btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.theme-btn:active{transform:scale(.94)}
+.prov{transition:transform .3s var(--ease)}
+.prov:hover{transform:translateY(-2px)}
+.prov-ico{transition:transform .32s var(--ease),border-color .3s var(--ease-soft),box-shadow .32s var(--ease)}
+.prov:hover .prov-ico,.ico-row .prov-ico:hover{transform:scale(1.06);border-color:var(--accent);z-index:1}
+.app,.node,.stat,.step,.agent-row,.badge{transition:transform .32s var(--ease),background-color .38s var(--ease-soft),
+  border-color .38s var(--ease-soft),box-shadow .32s var(--ease-soft),color .38s var(--ease-soft)}
+.app:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.node:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.stat:hover{background:var(--panel2)}
+.step:hover{transform:translateY(-2px)}
+.step:hover .n{color:var(--accent)}
+.agent-row:hover{background:var(--panel2)}
+.badge:hover{transform:translateY(-1px);border-color:var(--accent);color:var(--ink)}
+summary{transition:color .3s var(--ease-soft)}
+summary:hover{color:var(--accent)}
+summary::after{transition:transform .4s var(--ease)}
+details[open] p{animation:faqIn .5s var(--ease) both}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* marquee + progress */
+.marquee{mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{animation-duration:38s}
+.marquee:hover .marquee-track{animation-play-state:paused}
+#progress{width:100%;transform:scaleX(0);transform-origin:left;will-change:transform}
+.packet{opacity:.85}
+
+/* diagrams */
+.diagram{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:clamp(20px,3vw,34px);
+  box-shadow:var(--shadow);margin-top:20px}
+.diagram-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.diagram-head h3{font-size:clamp(20px,2.4vw,27px)}
+.diagram-head p{color:var(--muted);margin-top:8px;max-width:72ch;font-size:15.5px}
+.diagram-note{color:var(--muted);font-size:13px;margin-top:14px;font-family:"IBM Plex Mono",monospace}
+.arch-diagram{margin:0 0 20px}
+.arch-svg{display:block;height:auto}
+.d-stage{fill:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.16em}
+.d-panel{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.d-panel.hot{fill:var(--accent-soft);stroke:var(--accent)}
+.d-item{fill:var(--panel);stroke:var(--line)}
+.d-chip{fill:var(--panel);stroke:var(--line)}
+.d-title{fill:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;font-size:17px;font-weight:700}
+.d-label{fill:var(--ink);font-family:Inter,sans-serif;font-size:13.5px;font-weight:500}
+.d-small{fill:var(--muted);font-family:Inter,sans-serif;font-size:12.5px}
+.d-zero{fill:var(--green);font-family:"Plus Jakarta Sans",sans-serif;font-size:44px;font-weight:800}
+.dnode:hover .d-panel{stroke:var(--accent)}
+.arch-stack{display:none}
+@media(max-width:860px){
+  .arch-svg{display:none}
+  .arch-stack{display:grid;gap:6px}
+  .arch-stage{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:16px 18px}
+  .arch-stage.hot{border-color:var(--accent);background:var(--accent-soft)}
+  .arch-stage b{display:block;font-size:16px}
+  .arch-stage span{color:var(--muted);font-size:14px}
+  .arch-down{text-align:center;color:var(--accent);font-family:"IBM Plex Mono",monospace}
+}
+
+/* quota timeline */
+.quota{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.quota-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:15px}
+.quota-row{display:grid;grid-template-columns:104px 1fr 104px;gap:12px;align-items:center;margin-top:9px;font-size:13.5px}
+.quota-row>span{font-weight:500}
+.quota-row small{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+.quota-track{position:relative;height:14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.quota-bar{position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:999px;
+  background:var(--accent)}
+@keyframes barGrow{from{width:0}to{width:var(--w)}}
+.reveal.in .quota-bar{animation:barGrow 1.4s var(--ease) backwards}
+.quota-reset{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+  background:var(--muted)}
+.quota-axis{display:flex;justify-content:space-between;margin:10px 116px 0;color:var(--muted);
+  font-family:"IBM Plex Mono",monospace;font-size:11px}
+@media(max-width:640px){.quota-row{grid-template-columns:82px 1fr 82px;gap:8px}.quota-axis{margin-inline:90px}}
+
+/* cost + workspace row */
+.diag-row{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+@media(max-width:960px){.diag-row{grid-template-columns:1fr}}
+.cost-label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600;margin:22px 0 10px}
+.cost-label span{color:var(--muted);font-weight:400;font-size:13.5px;font-family:"IBM Plex Mono",monospace}
+.cost-label.firm{color:var(--green)}
+.cost-bar{display:flex;height:52px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel2)}
+.cost-bar .seg{width:var(--w);display:grid;place-items:center;overflow:hidden;white-space:nowrap;
+}
+.cost-bar .seg b{font-size:13.5px;color:#fff;padding:0 6px}
+.reveal.in .cost-bar .seg{animation:barGrow 1.3s var(--ease) backwards}
+.cost-bar .s1{background:#7c5cd6;animation-delay:.05s}.cost-bar .s2{background:#d65c7c;animation-delay:.2s}
+.cost-bar .s3{background:#d68a3c;animation-delay:.35s}.cost-bar .s4{background:#3c8ad6;animation-delay:.5s}
+.cost-flat{display:flex;align-items:center;gap:16px;height:52px}
+.cost-flat i{flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--green),color-mix(in srgb,var(--green) 35%,transparent));
+  transform:scaleX(1);transform-origin:left}
+@keyframes flatGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.reveal.in .cost-flat i{animation:flatGrow 1.3s var(--ease) .35s backwards}
+.cost-flat b{font-family:"Plus Jakarta Sans",sans-serif;font-size:38px;font-weight:800;color:var(--green)}
+.host-box{position:relative;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);padding:44px 18px 18px;margin-top:6px}
+.host-tag{position:absolute;top:14px;left:16px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.sandbox-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:560px){.sandbox-grid{grid-template-columns:1fr}}
+.sandbox{position:relative;border-radius:14px;background:var(--panel);padding:22px 14px;text-align:center;
+  transition:background-color .38s var(--ease-soft)}
+.sandbox::before{content:"";position:absolute;inset:0;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--accent) 40%,var(--line));pointer-events:none}
+.sandbox .lock{width:26px;height:26px;color:var(--accent);margin-bottom:10px}
+.sandbox b{display:block;font-size:15.5px}
+.sandbox span{color:var(--muted);font-size:13px}
+.host-foot{color:var(--muted);font-size:14px;margin-top:16px;text-align:center}
+
+
+@media print{
+  .reveal{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
+  .quota-bar{width:var(--w)}.cost-bar .seg{width:var(--w)}.cost-flat i{transform:scaleX(1)}
+  #progress,nav .theme-btn{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .reveal,.reveal{opacity:1!important;transform:none!important;filter:none!important}
+  .marquee-track{transform:none}
+  .packet{display:none}
+  .quota-bar{width:var(--w)}
+  .cost-bar .seg{width:var(--w)}
+  .cost-flat i{transform:scaleX(1)}
+}
+
 </style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}.quota-bar{width:var(--w)}.cost-bar .seg{width:var(--w)}.cost-flat i{transform:scaleX(1)}</style></noscript>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -221,9 +414,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <span class="pill"><b>● LIVE</b> Proven on my own Firm — running today, for $0</span>
+  <span class="pill"><b>● LIVE</b> Proven on my own Firm, running today for $0</span>
   <h1>Your company, on <span class="hl">free-tier infrastructure.</span></h1>
-  <p class="sub">I build <strong>zero-licence internal platforms</strong> for small teams: SSO, isolated employee workspaces, internal apps, and an AI agent workforce — running on free-tier cloud, with ML-routed AI that costs <strong>₹0 in tokens</strong>. Proven live on my own Firm.</p>
+  <p class="sub">I build <strong>zero-licence internal platforms</strong> for small teams: SSO, isolated employee workspaces, internal apps, and an AI agent workforce, all running on free-tier cloud, with ML-routed AI that costs <strong>₹0 in tokens</strong>. Proven live on my own Firm.</p>
   <div class="cta-row">
     <a class="btn primary" href="mailto:rohan@rohan.run.place?subject=Book%20a%2020-min%20teardown">Book a 20-min teardown →</a>
     <a class="btn" href="#packages">See pilot packages</a>
@@ -231,23 +424,23 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
   <p class="cta-note">First 3 pilot clients: half price · rohan@rohan.run.place</p>
 
   <div class="stats">
-    <div class="stat"><div class="n">$<span>0</span></div><div class="l">Infra — OCI free tier, three nodes</div></div>
-    <div class="stat"><div class="n">$<span>0</span></div><div class="l">Licences — open source end to end</div></div>
+    <div class="stat"><div class="n">$<span>0</span></div><div class="l">Infra: OCI free tier, three nodes</div></div>
+    <div class="stat"><div class="n">$<span>0</span></div><div class="l">Licences: open source end to end</div></div>
     <div class="stat"><div class="n"><span data-count="12">0</span>→<span data-count="62">0</span></div><div class="l">AI providers ML-routed · 62 models</div></div>
     <div class="stat"><div class="n" data-count="9">0</div><div class="l">AI agents in production · 63-group RBAC</div></div>
   </div>
 </div>
 <div class="marquee" aria-label="AI providers routed by the gateway"><div class="marquee-track" id="marqueeTrack">
-<span>ROUTED BY ML →</span><b>Cerebras</b><b>Cloudflare Workers AI</b><b>DeepSeek</b><b>Google</b><b>Groq</b><b>Ollama Cloud</b><b>OpenRouter</b><b>Z.ai</b><span>12 providers · 62 models · ₹0 tokens</span>
+<span>ROUTED BY ML →</span><span class="prov"><span class="prov-ico" title="Cerebras"><span class="prov-fallback" aria-hidden="true">C</span><img src="https://www.google.com/s2/favicons?domain=cerebras.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Cerebras</b></span><span class="prov"><span class="prov-ico" title="Cloudflare Workers AI"><span class="prov-fallback" aria-hidden="true">Cf</span><img src="https://www.google.com/s2/favicons?domain=cloudflare.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Cloudflare Workers AI</b></span><span class="prov"><span class="prov-ico" title="DeepSeek"><span class="prov-fallback" aria-hidden="true">D</span><img src="https://www.google.com/s2/favicons?domain=deepseek.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>DeepSeek</b></span><span class="prov"><span class="prov-ico" title="Google"><span class="prov-fallback" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Google</b></span><span class="prov"><span class="prov-ico" title="Groq"><span class="prov-fallback" aria-hidden="true">Gq</span><img src="https://www.google.com/s2/favicons?domain=groq.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Groq</b></span><span class="prov"><span class="prov-ico" title="Ollama Cloud"><span class="prov-fallback" aria-hidden="true">O</span><img src="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Ollama Cloud</b></span><span class="prov"><span class="prov-ico" title="Ollama Cloud #2"><span class="prov-fallback" aria-hidden="true">O2</span><img src="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Ollama Cloud #2</b></span><span class="prov"><span class="prov-ico" title="OpenRouter"><span class="prov-fallback" aria-hidden="true">Or</span><img src="https://www.google.com/s2/favicons?domain=openrouter.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>OpenRouter</b></span><span class="prov"><span class="prov-ico" title="Z.ai"><span class="prov-fallback" aria-hidden="true">Z</span><img src="https://www.google.com/s2/favicons?domain=z.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Z.ai</b></span><span class="prov"><span class="prov-ico" title="freeai"><span class="prov-fallback" aria-hidden="true">✦</span></span><b>freeai</b></span><span class="prov"><span class="prov-ico" title="google-agy"><span class="prov-fallback" aria-hidden="true">Ga</span><img src="https://www.google.com/s2/favicons?domain=ai.google.dev&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>google-agy</b></span><span class="prov"><span class="prov-ico" title="OpenCode"><span class="prov-fallback" aria-hidden="true">Oc</span><img src="https://www.google.com/s2/favicons?domain=opencode.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>OpenCode</b></span><span>12 providers · 62 models · ₹0 tokens</span>
 </div></div>
 </header>
 
 
 <section id="showcase" style="padding-bottom:0"><div class="wrap">
   <div class="sec-head reveal"><p class="kicker">Inside the Firm</p><h2>Product, not pitch deck</h2>
-  <p>Mock renders of the real surfaces — portal, gateway, workspaces, agents and themes — as they run in my Firm today.</p></div>
+  <p>Mock renders of the real surfaces (portal, gateway, workspaces, agents and themes) as they run in my Firm today.</p></div>
   <div class="showcase">
-    <article class="mock reveal tilt">
+    <article class="mock reveal">
       <div class="chrome"><i></i><i></i><i></i><span class="url">firm.rohan.run.place</span></div>
       <div class="mock-body">
         <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h4>Firm Portal</h4><span class="badge ok">● SSO · Authelia</span></div>
@@ -255,7 +448,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
         <p style="margin-top:14px"><span class="badge blue">63 groups</span> <span class="badge">2FA policy</span> <span class="badge ok">$0 / month</span></p>
       </div>
     </article>
-    <article class="mock reveal tilt">
+    <article class="mock reveal">
       <div class="chrome"><i></i><i></i><i></i><span class="url">agents · workforce</span></div>
       <div class="mock-body"><h4 style="margin-bottom:8px">Agent workforce <span class="badge ok">9 in production</span></h4><div class="agent-row"><span class="av">•</span><span><b>Agent 01</b><small>Ops · heartbeat 5m</small></span><span class="dot-live"></span></div><div class="agent-row"><span class="av">•</span><span><b>Agent 02</b><small>Incidents · triage</small></span><span class="dot-live"></span></div><div class="agent-row"><span class="av">•</span><span><b>Agent 03</b><small>Docs · sync</small></span><span class="dot-live"></span></div><div class="agent-row"><span class="av">•</span><span><b>Agent 04</b><small>Research</small></span><span class="dot-live dot-idle"></span></div><div class="agent-row"><span class="av">•</span><span><b>Agent 05</b><small>Support</small></span><span class="dot-live"></span></div><div class="agent-row"><span class="av">•</span><span><b>Agent 06</b><small>Infra watch</small></span><span class="dot-live"></span></div><div class="agent-row"><span class="av">•</span><span><b>Agent 07</b><small>Reports</small></span><span class="dot-live"></span></div><div class="agent-row"><span class="av">•</span><span><b>Agent 08</b><small>Code review</small></span><span class="dot-live dot-idle"></span></div><div class="agent-row"><span class="av">•</span><span><b>Agent 09</b><small>Alerts · dedupe</small></span><span class="dot-live"></span></div></div>
     </article>
@@ -267,22 +460,32 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
           <rect x="18" y="78" width="132" height="64" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/>
           <text x="84" y="105" text-anchor="middle" fill="var(--ink)" font-size="15" font-weight="700" font-family="Inter">ML Router</text>
           <text x="84" y="126" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="IBM Plex Mono">bandit + forest</text>
-          <circle cx="430" cy="26" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="430" cy="26" r="3" fill="var(--green)" style="animation-delay:0.00s"/><circle cx="430" cy="60" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="430" cy="60" r="3" fill="var(--green)" style="animation-delay:0.18s"/><circle cx="430" cy="94" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="430" cy="94" r="3" fill="var(--green)" style="animation-delay:0.36s"/><circle cx="430" cy="128" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="430" cy="128" r="3" fill="var(--green)" style="animation-delay:0.54s"/><circle cx="430" cy="162" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="430" cy="162" r="3" fill="var(--green)" style="animation-delay:0.72s"/><circle cx="430" cy="196" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="430" cy="196" r="3" fill="var(--green)" style="animation-delay:0.90s"/><circle cx="540" cy="26" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="540" cy="26" r="3" fill="var(--green)" style="animation-delay:1.08s"/><circle cx="540" cy="60" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="540" cy="60" r="3" fill="var(--green)" style="animation-delay:1.26s"/><circle cx="540" cy="94" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="540" cy="94" r="3" fill="var(--green)" style="animation-delay:1.44s"/><circle cx="540" cy="128" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="540" cy="128" r="3" fill="var(--green)" style="animation-delay:1.62s"/><circle cx="540" cy="162" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="540" cy="162" r="3" fill="var(--green)" style="animation-delay:1.80s"/><circle cx="540" cy="196" r="7" fill="var(--panel2)" stroke="var(--accent)"/><circle class="pulse" cx="540" cy="196" r="3" fill="var(--green)" style="animation-delay:1.98s"/>
-        </svg>
+          <g><title>Cerebras</title><rect class="gw-node-bg" x="415" y="11" width="30" height="30" rx="9"/><text class="gw-node-letter" x="430" y="29.5" text-anchor="middle">C</text><image href="https://www.google.com/s2/favicons?domain=cerebras.ai&amp;sz=64" x="419" y="15" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>Cloudflare Workers AI</title><rect class="gw-node-bg" x="415" y="45" width="30" height="30" rx="9"/><text class="gw-node-letter" x="430" y="63.5" text-anchor="middle">Cf</text><image href="https://www.google.com/s2/favicons?domain=cloudflare.com&amp;sz=64" x="419" y="49" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>DeepSeek</title><rect class="gw-node-bg" x="415" y="79" width="30" height="30" rx="9"/><text class="gw-node-letter" x="430" y="97.5" text-anchor="middle">D</text><image href="https://www.google.com/s2/favicons?domain=deepseek.com&amp;sz=64" x="419" y="83" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>Google</title><rect class="gw-node-bg" x="415" y="113" width="30" height="30" rx="9"/><text class="gw-node-letter" x="430" y="131.5" text-anchor="middle">G</text><image href="https://www.google.com/s2/favicons?domain=google.com&amp;sz=64" x="419" y="117" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>Groq</title><rect class="gw-node-bg" x="415" y="147" width="30" height="30" rx="9"/><text class="gw-node-letter" x="430" y="165.5" text-anchor="middle">Gq</text><image href="https://www.google.com/s2/favicons?domain=groq.com&amp;sz=64" x="419" y="151" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>Ollama Cloud</title><rect class="gw-node-bg" x="415" y="181" width="30" height="30" rx="9"/><text class="gw-node-letter" x="430" y="199.5" text-anchor="middle">O</text><image href="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" x="419" y="185" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>Ollama Cloud #2</title><rect class="gw-node-bg" x="525" y="11" width="30" height="30" rx="9"/><text class="gw-node-letter" x="540" y="29.5" text-anchor="middle">O2</text><image href="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" x="529" y="15" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>OpenRouter</title><rect class="gw-node-bg" x="525" y="45" width="30" height="30" rx="9"/><text class="gw-node-letter" x="540" y="63.5" text-anchor="middle">Or</text><image href="https://www.google.com/s2/favicons?domain=openrouter.ai&amp;sz=64" x="529" y="49" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>Z.ai</title><rect class="gw-node-bg" x="525" y="79" width="30" height="30" rx="9"/><text class="gw-node-letter" x="540" y="97.5" text-anchor="middle">Z</text><image href="https://www.google.com/s2/favicons?domain=z.ai&amp;sz=64" x="529" y="83" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>freeai</title><rect class="gw-node-bg" x="525" y="113" width="30" height="30" rx="9"/><text class="gw-node-letter" x="540" y="131.5" text-anchor="middle">✦</text></g><g><title>google-agy</title><rect class="gw-node-bg" x="525" y="147" width="30" height="30" rx="9"/><text class="gw-node-letter" x="540" y="165.5" text-anchor="middle">Ga</text><image href="https://www.google.com/s2/favicons?domain=ai.google.dev&amp;sz=64" x="529" y="151" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g><g><title>OpenCode</title><rect class="gw-node-bg" x="525" y="181" width="30" height="30" rx="9"/><text class="gw-node-letter" x="540" y="199.5" text-anchor="middle">Oc</text><image href="https://www.google.com/s2/favicons?domain=opencode.ai&amp;sz=64" x="529" y="185" width="22" height="22" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/></g>
+        <circle class="packet" r="3" fill="var(--accent)"><animateMotion dur="4s" begin="0s" repeatCount="indefinite" path="M150 110 C 280 110, 320 26, 416 26"/></circle><circle class="packet" r="3" fill="var(--accent)"><animateMotion dur="4s" begin="0.7s" repeatCount="indefinite" path="M150 110 C 280 110, 320 94, 416 94"/></circle><circle class="packet" r="3" fill="var(--accent)"><animateMotion dur="4s" begin="1.4s" repeatCount="indefinite" path="M150 110 C 280 110, 320 162, 416 162"/></circle><circle class="packet" r="3" fill="var(--accent)"><animateMotion dur="4s" begin="0.35s" repeatCount="indefinite" path="M150 110 C 280 110, 320 60, 526 60"/></circle><circle class="packet" r="3" fill="var(--accent)"><animateMotion dur="4s" begin="1.05s" repeatCount="indefinite" path="M150 110 C 280 110, 320 128, 526 128"/></circle><circle class="packet" r="3" fill="var(--accent)"><animateMotion dur="4s" begin="1.75s" repeatCount="indefinite" path="M150 110 C 280 110, 320 196, 526 196"/></circle></svg>
+        <div class="prov-grid" aria-label="The twelve AI providers routed by the gateway"><span class="prov"><span class="prov-ico" title="Cerebras"><span class="prov-fallback" aria-hidden="true">C</span><img src="https://www.google.com/s2/favicons?domain=cerebras.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Cerebras</b></span><span class="prov"><span class="prov-ico" title="Cloudflare Workers AI"><span class="prov-fallback" aria-hidden="true">Cf</span><img src="https://www.google.com/s2/favicons?domain=cloudflare.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Cloudflare Workers AI</b></span><span class="prov"><span class="prov-ico" title="DeepSeek"><span class="prov-fallback" aria-hidden="true">D</span><img src="https://www.google.com/s2/favicons?domain=deepseek.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>DeepSeek</b></span><span class="prov"><span class="prov-ico" title="Google"><span class="prov-fallback" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Google</b></span><span class="prov"><span class="prov-ico" title="Groq"><span class="prov-fallback" aria-hidden="true">Gq</span><img src="https://www.google.com/s2/favicons?domain=groq.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Groq</b></span><span class="prov"><span class="prov-ico" title="Ollama Cloud"><span class="prov-fallback" aria-hidden="true">O</span><img src="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Ollama Cloud</b></span><span class="prov"><span class="prov-ico" title="Ollama Cloud #2"><span class="prov-fallback" aria-hidden="true">O2</span><img src="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Ollama Cloud #2</b></span><span class="prov"><span class="prov-ico" title="OpenRouter"><span class="prov-fallback" aria-hidden="true">Or</span><img src="https://www.google.com/s2/favicons?domain=openrouter.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>OpenRouter</b></span><span class="prov"><span class="prov-ico" title="Z.ai"><span class="prov-fallback" aria-hidden="true">Z</span><img src="https://www.google.com/s2/favicons?domain=z.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>Z.ai</b></span><span class="prov"><span class="prov-ico" title="freeai"><span class="prov-fallback" aria-hidden="true">✦</span></span><b>freeai</b></span><span class="prov"><span class="prov-ico" title="google-agy"><span class="prov-fallback" aria-hidden="true">Ga</span><img src="https://www.google.com/s2/favicons?domain=ai.google.dev&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>google-agy</b></span><span class="prov"><span class="prov-ico" title="OpenCode"><span class="prov-fallback" aria-hidden="true">Oc</span><img src="https://www.google.com/s2/favicons?domain=opencode.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><b>OpenCode</b></span></div>
+        
+        <div class="quota" aria-label="Quota reset window timeline">
+          <div class="quota-head"><b>Quota reset windows, learned by the router</b><span class="badge ok">canary-probed recovery</span></div>
+          <div class="quota-row"><span>Cloudflare</span><div class="quota-track"><i class="quota-bar" style="--w:96%"></i><em class="quota-reset" style="left:2%"></em></div><small>UTC midnight</small></div>
+          <div class="quota-row"><span>OpenRouter</span><div class="quota-track"><i class="quota-bar" style="--w:88%"></i><em class="quota-reset" style="left:2%"></em></div><small>UTC midnight</small></div>
+          <div class="quota-row"><span>Groq</span><div class="quota-track"><i class="quota-bar roll" style="--w:64%"></i></div><small>rolling TPM</small></div>
+          <div class="quota-row"><span>OpenCode</span><div class="quota-track"><i class="quota-bar roll" style="--w:76%"></i><em class="quota-reset" style="left:25%"></em><em class="quota-reset" style="left:50%"></em><em class="quota-reset" style="left:75%"></em></div><small>rolling 6h</small></div>
+          <div class="quota-axis"><span>00:00 UTC</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        </div>
         <div class="gw-foot">
           <p><span class="badge blue">Thompson-sampling bandit</span> <span class="badge">random forest</span> <span class="badge">quota reset-window learning</span></p>
           <p class="gw-cost">Token cost <span>₹0</span></p>
         </div>
       </div>
     </article>
-    <article class="mock reveal tilt">
+    <article class="mock reveal">
       <div class="chrome"><i></i><i></i><i></i><span class="url">workspace · employee session</span></div>
       <div class="mock-body">
         <div class="ws-bar"><span class="badge ok">● isolated session</span><span class="badge">streamed</span><span class="badge">nothing installed locally</span></div>
         <div class="ws-screen"><div class="win"><b style="font-size:14px">Employee workspace</b><div class="skel" style="width:82%"></div><div class="skel" style="width:64%"></div><div class="skel" style="width:74%"></div><p style="margin-top:12px"><span class="badge blue">Citrix-style</span> <span class="badge ok">₹0 licence</span></p></div></div>
       </div>
     </article>
-    <article class="mock reveal tilt">
+    <article class="mock reveal">
       <div class="chrome"><i></i><i></i><i></i><span class="url">run-ui · themes</span></div>
       <div class="split">
         <div class="dark-half"><b>Matte Black</b><div class="mini"><b style="font-size:14px">Run UI</b><div class="skel" style="width:80%;background:#22222c"></div><div class="skel" style="width:58%;background:#22222c"></div></div></div>
@@ -294,16 +497,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
 <section id="what"><div class="wrap">
   <div class="sec-head reveal">
     <p class="kicker">What you get</p>
-    <h2>The plumbing giants rent — you own it</h2>
+    <h2>The plumbing giants rent. You own it.</h2>
     <p>Every layer below is running in my Firm right now. Your deployment is the same architecture, on your cloud account, under your identities.</p>
   </div>
   <div class="grid">
-    <article class="card reveal"><p class="ic">01 / IDENTITY</p><h3>SSO + RBAC</h3><p><b>LLDAP + Authelia</b> single sign-on with <b>63-group role-based access</b> in my Firm — per-app groups, 2FA policy, and service accounts so automation is attributable, not anonymous.</p></article>
+    <article class="card reveal"><p class="ic">01 / IDENTITY</p><h3>SSO + RBAC</h3><p><b>LLDAP + Authelia</b> single sign-on with <b>63-group role-based access</b> in my Firm: per-app groups, 2FA policy, and service accounts so automation is attributable, not anonymous.</p></article>
     <article class="card reveal"><p class="ic">02 / WORKSPACES</p><h3>Isolated employee workspaces</h3><p><b>Citrix-style isolated browser workspaces</b> per employee, streamed to any device. Nothing installed locally; sessions sandboxed from each other and the host.</p></article>
-    <article class="card reveal"><p class="ic">03 / AI GATEWAY</p><h3>ML-routed AI gateway</h3><p><b>12 providers, 62 models</b>, routed by a <b>Thompson-sampling bandit + random forest</b> that learns quota reset windows and rotates before limits bite. Your keys — never resold tokens.</p></article>
-    <article class="card reveal"><p class="ic">04 / AGENTS</p><h3>AI agent workforce</h3><p><b>9 agents in production</b> with roles, heartbeats, concurrency gates and wake cooldowns — each with its own identity, approval gates and a full audit trail.</p></article>
-    <article class="card reveal"><p class="ic">05 / INTERNAL APPS</p><h3>Apps on one design system</h3><p>Jobs, incidents, docs and dashboards built on <b>Run UI</b> — my own design system with <b>Matte Black and Light themes</b> shared across every internal app.</p></article>
-    <article class="card reveal"><p class="ic">06 / OBSERVABILITY</p><h3>Incident &amp; alert governance</h3><p>Monitoring, deduped alerting and incident records with <b>audit trails on every change</b> — human or agent. Quiet by design, loud only when it matters.</p></article>
+    <article class="card reveal"><p class="ic">03 / AI GATEWAY</p><h3>ML-routed AI gateway</h3><p><b>12 providers, 62 models</b>, routed by a <b>Thompson-sampling bandit + random forest</b> that learns quota reset windows and rotates before limits bite. Your keys, never resold tokens.</p><div class="ico-row" aria-label="Provider logos: Cerebras, Cloudflare Workers AI, DeepSeek, Google, Groq, Ollama Cloud, Ollama Cloud #2, OpenRouter, Z.ai, freeai, google-agy, OpenCode"><span class="prov-ico" title="Cerebras"><span class="prov-fallback" aria-hidden="true">C</span><img src="https://www.google.com/s2/favicons?domain=cerebras.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Cloudflare Workers AI"><span class="prov-fallback" aria-hidden="true">Cf</span><img src="https://www.google.com/s2/favicons?domain=cloudflare.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="DeepSeek"><span class="prov-fallback" aria-hidden="true">D</span><img src="https://www.google.com/s2/favicons?domain=deepseek.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Google"><span class="prov-fallback" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Groq"><span class="prov-fallback" aria-hidden="true">Gq</span><img src="https://www.google.com/s2/favicons?domain=groq.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Ollama Cloud"><span class="prov-fallback" aria-hidden="true">O</span><img src="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Ollama Cloud #2"><span class="prov-fallback" aria-hidden="true">O2</span><img src="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="OpenRouter"><span class="prov-fallback" aria-hidden="true">Or</span><img src="https://www.google.com/s2/favicons?domain=openrouter.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Z.ai"><span class="prov-fallback" aria-hidden="true">Z</span><img src="https://www.google.com/s2/favicons?domain=z.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="freeai"><span class="prov-fallback" aria-hidden="true">✦</span></span><span class="prov-ico" title="google-agy"><span class="prov-fallback" aria-hidden="true">Ga</span><img src="https://www.google.com/s2/favicons?domain=ai.google.dev&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="OpenCode"><span class="prov-fallback" aria-hidden="true">Oc</span><img src="https://www.google.com/s2/favicons?domain=opencode.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span></div></article>
+    <article class="card reveal"><p class="ic">04 / AGENTS</p><h3>AI agent workforce</h3><p><b>9 agents in production</b> with roles, heartbeats, concurrency gates and wake cooldowns, each with its own identity, approval gates and a full audit trail.</p></article>
+    <article class="card reveal"><p class="ic">05 / INTERNAL APPS</p><h3>Apps on one design system</h3><p>Jobs, incidents, docs and dashboards built on <b>Run UI</b>, my own design system with <b>Matte Black and Light themes</b> shared across every internal app.</p></article>
+    <article class="card reveal"><p class="ic">06 / OBSERVABILITY</p><h3>Incident &amp; alert governance</h3><p>Monitoring, deduped alerting and incident records with <b>audit trails on every change</b>, human or agent. Quiet by design, loud only when it matters.</p></article>
   </div>
 </div></section>
 
@@ -311,7 +514,74 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
   <div class="sec-head reveal">
     <p class="kicker">The proof</p>
     <h2>Not a demo. My Firm is the case study.</h2>
-    <p>31,000+ AI requests served at ₹0 token cost; 11,174 requests in one 72-hour window with a single 404 and zero rate-limit failures — all on free-tier nodes.</p>
+    <p>31,000+ AI requests served at ₹0 token cost; 11,174 requests in one 72-hour window with a single 404 and zero rate-limit failures, all on free-tier nodes.</p>
+  </div>
+
+  <div class="diagram arch-diagram reveal">
+    <div class="diagram-head"><div><h3>How a request travels through the Firm</h3><p>Devices sign in once. Work stays in isolated workspaces. AI calls route through the gateway to whichever provider has quota.</p></div><span class="badge ok">live architecture</span></div>
+    <svg class="arch-svg" viewBox="0 0 1240 540" width="100%" role="img" aria-label="Animated architecture diagram: user devices connect through Authelia SSO and role based access to isolated workspaces, internal apps and Paperclip agents, then through the ML AI gateway to twelve providers.">
+      <path class="flow-line" d="M180 190 C 205 190, 205 250, 230 250"/><path class="flow-line" d="M180 270 C 205 270, 205 270, 230 270"/><path class="flow-line" d="M180 350 C 205 350, 205 290, 230 290"/><path class="flow-line" d="M410 270 C 435 270, 435 190, 460 190"/><path class="flow-line" d="M410 270 C 435 270, 435 270, 460 270"/><path class="flow-line" d="M410 270 C 435 270, 435 350, 460 350"/><path class="flow-line" d="M700 190 C 725 190, 725 270, 750 270"/><path class="flow-line" d="M700 270 C 725 270, 725 270, 750 270"/><path class="flow-line" d="M700 350 C 725 350, 725 270, 750 270"/><path class="flow-line" d="M920 270 C 945 270, 945 270, 970 270"/><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="0.0s" repeatCount="indefinite" path="M180 190 C 205 190, 205 250, 230 250"/></circle><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="0.45s" repeatCount="indefinite" path="M180 270 C 205 270, 205 270, 230 270"/></circle><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="0.9s" repeatCount="indefinite" path="M180 350 C 205 350, 205 290, 230 290"/></circle><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="1.35s" repeatCount="indefinite" path="M410 270 C 435 270, 435 190, 460 190"/></circle><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="1.8s" repeatCount="indefinite" path="M410 270 C 435 270, 435 270, 460 270"/></circle><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="2.25s" repeatCount="indefinite" path="M410 270 C 435 270, 435 350, 460 350"/></circle><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="2.7s" repeatCount="indefinite" path="M700 190 C 725 190, 725 270, 750 270"/></circle><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="3.15s" repeatCount="indefinite" path="M700 270 C 725 270, 725 270, 750 270"/></circle><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="3.6s" repeatCount="indefinite" path="M700 350 C 725 350, 725 270, 750 270"/></circle><circle class="packet" r="3.5" fill="var(--accent)"><animateMotion dur="4.5s" begin="4.05s" repeatCount="indefinite" path="M920 270 C 945 270, 945 270, 970 270"/></circle>
+      <text class="d-stage" x="100" y="52" text-anchor="middle">DEVICES</text>
+      <text class="d-stage" x="320" y="52" text-anchor="middle">IDENTITY</text>
+      <text class="d-stage" x="580" y="52" text-anchor="middle">THE PLATFORM</text>
+      <text class="d-stage" x="835" y="52" text-anchor="middle">AI GATEWAY</text>
+      <text class="d-stage" x="1095" y="52" text-anchor="middle">12 PROVIDERS</text>
+      <g class="dnode"><rect class="d-panel" x="20" y="80" width="160" height="380" rx="18"/>
+        <rect class="d-item" x="44" y="118" width="112" height="72" rx="12"/><rect x="72" y="134" width="56" height="34" rx="4" fill="none" stroke="var(--accent)" stroke-width="2.5"/><path d="M62 176h76" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+        <text class="d-label" x="100" y="214" text-anchor="middle">Laptop</text>
+        <rect class="d-item" x="44" y="238" width="112" height="72" rx="12"/><rect x="86" y="250" width="28" height="48" rx="6" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+        <text class="d-label" x="100" y="334" text-anchor="middle">Phone</text>
+        <text class="d-small" x="100" y="392" text-anchor="middle">Browser only.</text>
+        <text class="d-small" x="100" y="412" text-anchor="middle">Nothing installed.</text>
+      </g>
+      <g class="dnode"><rect class="d-panel hot" x="230" y="80" width="180" height="380" rx="18"/>
+        <path d="M320 116l34 12v26c0 24-14 40-34 50-20-10-34-26-34-50v-26z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <path d="M306 158l10 10 20-22" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text class="d-title" x="320" y="238" text-anchor="middle">Authelia SSO</text>
+        <text class="d-small" x="320" y="260" text-anchor="middle">LLDAP directory</text>
+        <rect class="d-chip" x="258" y="288" width="124" height="34" rx="17"/><text class="d-label" x="320" y="310" text-anchor="middle">63 groups · RBAC</text>
+        <rect class="d-chip" x="258" y="334" width="124" height="34" rx="17"/><text class="d-label" x="320" y="356" text-anchor="middle">2FA policy</text>
+        <rect class="d-chip" x="258" y="380" width="124" height="34" rx="17"/><text class="d-label" x="320" y="402" text-anchor="middle">Service accounts</text>
+      </g>
+      <g class="dnode"><rect class="d-panel" x="460" y="80" width="240" height="380" rx="18"/>
+        <rect class="d-item" x="484" y="108" width="192" height="100" rx="14"/>
+        <text class="d-title" x="580" y="146" text-anchor="middle">Isolated workspaces</text>
+        <text class="d-small" x="580" y="170" text-anchor="middle">Streamed per-employee</text>
+        <text class="d-small" x="580" y="190" text-anchor="middle">browser sessions</text>
+        <rect class="d-item" x="484" y="224" width="192" height="100" rx="14"/>
+        <text class="d-title" x="580" y="262" text-anchor="middle">Internal apps</text>
+        <text class="d-small" x="580" y="286" text-anchor="middle">Jobs · incidents · docs</text>
+        <text class="d-small" x="580" y="306" text-anchor="middle">Run UI, dark and light</text>
+        <rect class="d-item" x="484" y="340" width="192" height="100" rx="14"/>
+        
+        <text class="d-title" x="580" y="378" text-anchor="middle">Paperclip agents</text>
+        <text class="d-small" x="580" y="402" text-anchor="middle">9 in production, audited</text>
+        <text class="d-small" x="580" y="422" text-anchor="middle">heartbeats and gates</text>
+      </g>
+      <g class="dnode"><rect class="d-panel hot" x="750" y="80" width="170" height="380" rx="18"/>
+        <circle cx="835" cy="150" r="34" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/>
+        <circle cx="822" cy="140" r="5" fill="var(--accent)"/><circle cx="848" cy="140" r="5" fill="var(--accent)"/><circle cx="835" cy="164" r="5" fill="var(--muted)"/>
+        <path d="M822 140l13 24 13-24M822 140h26" stroke="var(--muted)" stroke-width="1.6" fill="none"/>
+        <text class="d-title" x="835" y="224" text-anchor="middle">ML Router</text>
+        <text class="d-small" x="835" y="248" text-anchor="middle">Thompson-sampling</text>
+        <text class="d-small" x="835" y="268" text-anchor="middle">bandit + random forest</text>
+        <text class="d-small" x="835" y="298" text-anchor="middle">Quota reset-window</text>
+        <text class="d-small" x="835" y="318" text-anchor="middle">learning, fallbacks</text>
+        <text class="d-zero" x="835" y="392" text-anchor="middle">₹0</text>
+        <text class="d-small" x="835" y="416" text-anchor="middle">token bill</text>
+      </g>
+      <g class="dnode"><rect class="d-panel" x="970" y="80" width="250" height="380" rx="18"/>
+        <text class="d-title" x="1095" y="122" text-anchor="middle">62 models routed</text>
+        <g class="prov-cell"><title>Cerebras</title><rect class="gw-node-bg" x="982" y="158" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1007" y="181" text-anchor="middle">C</text><image href="https://www.google.com/s2/favicons?domain=cerebras.ai&amp;sz=64" x="995" y="162" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1007" y="210" text-anchor="middle">Cerebras</text></g><g class="prov-cell"><title>Cloudflare</title><rect class="gw-node-bg" x="1062" y="158" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1087" y="181" text-anchor="middle">Cf</text><image href="https://www.google.com/s2/favicons?domain=cloudflare.com&amp;sz=64" x="1075" y="162" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1087" y="210" text-anchor="middle">Cloudflare</text></g><g class="prov-cell"><title>DeepSeek</title><rect class="gw-node-bg" x="1142" y="158" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1167" y="181" text-anchor="middle">D</text><image href="https://www.google.com/s2/favicons?domain=deepseek.com&amp;sz=64" x="1155" y="162" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1167" y="210" text-anchor="middle">DeepSeek</text></g><g class="prov-cell"><title>Google</title><rect class="gw-node-bg" x="982" y="236" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1007" y="259" text-anchor="middle">G</text><image href="https://www.google.com/s2/favicons?domain=google.com&amp;sz=64" x="995" y="240" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1007" y="288" text-anchor="middle">Google</text></g><g class="prov-cell"><title>Groq</title><rect class="gw-node-bg" x="1062" y="236" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1087" y="259" text-anchor="middle">Gq</text><image href="https://www.google.com/s2/favicons?domain=groq.com&amp;sz=64" x="1075" y="240" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1087" y="288" text-anchor="middle">Groq</text></g><g class="prov-cell"><title>Ollama</title><rect class="gw-node-bg" x="1142" y="236" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1167" y="259" text-anchor="middle">O</text><image href="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" x="1155" y="240" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1167" y="288" text-anchor="middle">Ollama</text></g><g class="prov-cell"><title>Ollama 2</title><rect class="gw-node-bg" x="982" y="314" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1007" y="337" text-anchor="middle">O2</text><image href="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" x="995" y="318" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1007" y="366" text-anchor="middle">Ollama 2</text></g><g class="prov-cell"><title>OpenRouter</title><rect class="gw-node-bg" x="1062" y="314" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1087" y="337" text-anchor="middle">Or</text><image href="https://www.google.com/s2/favicons?domain=openrouter.ai&amp;sz=64" x="1075" y="318" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1087" y="366" text-anchor="middle">OpenRouter</text></g><g class="prov-cell"><title>Z.ai</title><rect class="gw-node-bg" x="1142" y="314" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1167" y="337" text-anchor="middle">Z</text><image href="https://www.google.com/s2/favicons?domain=z.ai&amp;sz=64" x="1155" y="318" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1167" y="366" text-anchor="middle">Z.ai</text></g><g class="prov-cell"><title>freeai</title><rect class="gw-node-bg" x="982" y="392" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1007" y="415" text-anchor="middle">✦</text><text class="d-small" x="1007" y="444" text-anchor="middle">freeai</text></g><g class="prov-cell"><title>google-agy</title><rect class="gw-node-bg" x="1062" y="392" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1087" y="415" text-anchor="middle">Ga</text><image href="https://www.google.com/s2/favicons?domain=ai.google.dev&amp;sz=64" x="1075" y="396" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1087" y="444" text-anchor="middle">google-agy</text></g><g class="prov-cell"><title>OpenCode</title><rect class="gw-node-bg" x="1142" y="392" width="50" height="38" rx="10"/><text class="gw-node-letter" x="1167" y="415" text-anchor="middle">Oc</text><image href="https://www.google.com/s2/favicons?domain=opencode.ai&amp;sz=64" x="1155" y="396" width="24" height="24" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/><text class="d-small" x="1167" y="444" text-anchor="middle">OpenCode</text></g>
+      </g>
+    </svg>
+    <div class="arch-stack" aria-label="Architecture stages">
+      <div class="arch-stage"><b>Devices</b><span>Laptop or phone, browser only</span></div><div class="arch-down">↓</div>
+      <div class="arch-stage hot"><b>Authelia SSO + LLDAP</b><span>63 groups, RBAC, 2FA policy, service accounts</span></div><div class="arch-down">↓</div>
+      <div class="arch-stage"><b>The platform</b><span>Isolated workspaces, internal apps on Run UI, 9 Paperclip agents</span></div><div class="arch-down">↓</div>
+      <div class="arch-stage hot"><b>AI gateway</b><span>ML router: bandit + random forest, quota reset-window learning, ₹0 token bill</span></div><div class="arch-down">↓</div>
+      <div class="arch-stage"><b>12 providers, 62 models</b><span>Cerebras, Cloudflare, DeepSeek, Google, Groq, Ollama, OpenRouter, Z.ai and more</span></div>
+    </div>
   </div>
   <div class="arch reveal" role="img" aria-label="Architecture: employees and agents sign in through Authelia SSO to isolated workspaces, internal apps and the agent workforce; AI calls go through an ML-routed gateway to twelve providers.">
     <div class="arch-flow">
@@ -333,23 +603,42 @@ footer{border-top:1px solid var(--line);padding:30px 0 48px;color:var(--muted);f
       <div class="arch-col">
         <h4>AI gateway</h4>
         <div class="node hot"><b>ML router</b><span>Bandit + random forest · reset-window learning</span></div>
-        <div class="node"><b>12 providers · 62 models</b><span>Quota-aware rotation, fallbacks</span></div>
+        <div class="node"><b>12 providers · 62 models</b><span>Quota-aware rotation, fallbacks</span><div class="ico-row" aria-label="Provider logos: Cerebras, Cloudflare Workers AI, DeepSeek, Google, Groq, Ollama Cloud, Ollama Cloud #2, OpenRouter, Z.ai, freeai, google-agy, OpenCode"><span class="prov-ico" title="Cerebras"><span class="prov-fallback" aria-hidden="true">C</span><img src="https://www.google.com/s2/favicons?domain=cerebras.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Cloudflare Workers AI"><span class="prov-fallback" aria-hidden="true">Cf</span><img src="https://www.google.com/s2/favicons?domain=cloudflare.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="DeepSeek"><span class="prov-fallback" aria-hidden="true">D</span><img src="https://www.google.com/s2/favicons?domain=deepseek.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Google"><span class="prov-fallback" aria-hidden="true">G</span><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Groq"><span class="prov-fallback" aria-hidden="true">Gq</span><img src="https://www.google.com/s2/favicons?domain=groq.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Ollama Cloud"><span class="prov-fallback" aria-hidden="true">O</span><img src="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Ollama Cloud #2"><span class="prov-fallback" aria-hidden="true">O2</span><img src="https://www.google.com/s2/favicons?domain=ollama.com&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="OpenRouter"><span class="prov-fallback" aria-hidden="true">Or</span><img src="https://www.google.com/s2/favicons?domain=openrouter.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="Z.ai"><span class="prov-fallback" aria-hidden="true">Z</span><img src="https://www.google.com/s2/favicons?domain=z.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="freeai"><span class="prov-fallback" aria-hidden="true">✦</span></span><span class="prov-ico" title="google-agy"><span class="prov-fallback" aria-hidden="true">Ga</span><img src="https://www.google.com/s2/favicons?domain=ai.google.dev&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span><span class="prov-ico" title="OpenCode"><span class="prov-fallback" aria-hidden="true">Oc</span><img src="https://www.google.com/s2/favicons?domain=opencode.ai&amp;sz=64" alt="" loading="lazy" onerror="this.remove()"></span></div></div>
         <div class="node"><b>Token bill</b><span>₹0</span></div>
       </div>
     </div>
   </div>
-  <div class="term" aria-hidden="true"><span class="dim">$</span> firm status
-identity    LLDAP + Authelia · 63 groups · 2FA policy   <span class="dim">[ok]</span>
-workspaces  isolated per-employee browser sessions     <span class="dim">[ok]</span>
-agents      9 in production · audited identities       <span class="dim">[ok]</span>
-gateway     12 providers · 62 models · ML routing      <span class="dim">[ok]</span>
-monthly bill                                           <span class="dim">$0</span></div>
+  <div class="diag-row">
+    <div class="diagram reveal">
+      <div class="diagram-head"><div><h3>The bill, before and after</h3><p>Traditional stacks stack per-seat licences. The Firm replaces the stack, so the line stays flat.</p></div></div>
+      <p class="cost-label">Traditional stack <span>four bills, every month</span></p>
+      <div class="cost-bar" role="img" aria-label="Stacked bar of traditional costs: identity, virtual desktops, monitoring and AI tokens">
+        <i class="seg s1" style="--w:24%"><b>Okta</b></i><i class="seg s2" style="--w:30%"><b>Citrix</b></i><i class="seg s3" style="--w:20%"><b>Datadog</b></i><i class="seg s4" style="--w:26%"><b>OpenAI</b></i>
+      </div>
+      <p class="cost-label firm">The $0 Firm <span>licences and tokens</span></p>
+      <div class="cost-flat" role="img" aria-label="Flat line at zero rupees"><i></i><b>₹0</b></div>
+      <p class="diagram-note">Illustrative stack, not a quote. Your teardown prices your actual seats and spend.</p>
+    </div>
+    <div class="diagram reveal">
+      <div class="diagram-head"><div><h3>Workspaces that cannot see each other</h3><p>Each employee and agent gets a sandboxed session on the host. Boundaries are enforced by identity, not trust.</p></div></div>
+      <div class="host-box">
+        <span class="host-tag">Your cloud host · free tier</span>
+        <div class="sandbox-grid">
+          <div class="sandbox"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/></svg><b>Employee A</b><span>isolated browser</span></div>
+          <div class="sandbox"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/></svg><b>Employee B</b><span>isolated browser</span></div>
+          <div class="sandbox agent"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="15" r="1.8" fill="currentColor"/></svg><b>Agent</b><span>own identity, audited</span></div>
+        </div>
+        <p class="host-foot">Sessions cannot see each other, or the host. Nothing installed on the device.</p>
+      </div>
+    </div>
+  </div>
+
 </div></section>
 
 <section id="how" style="padding-top:0"><div class="wrap">
   <div class="sec-head reveal"><p class="kicker">How it works</p><h2>Teardown first. Then we build yours.</h2></div>
   <div class="steps">
-    <div class="step reveal"><p class="n">STEP 1</p><h3>20-min teardown</h3><p>I screen-share my live Firm — workspaces, agents, gateway, the $0 bill — and we map it against your current stack and spend.</p></div>
+    <div class="step reveal"><p class="n">STEP 1</p><h3>20-min teardown</h3><p>I screen-share my live Firm (workspaces, agents, gateway, the $0 bill) and we map it against your current stack and spend.</p></div>
     <div class="step reveal"><p class="n">STEP 2</p><h3>Audit &amp; fixed scope</h3><p>Your AI spend and SaaS seats audited, then a fixed-price package against a written scope. No hourly meter.</p></div>
     <div class="step reveal"><p class="n">STEP 3</p><h3>Deploy on your infra</h3><p>Everything lands in your cloud account with your keys and identities. You own the deployment and the code.</p></div>
     <div class="step reveal"><p class="n">STEP 4</p><h3>Handover</h3><p>Runbooks and admin training, with an optional care plan. The goal: a platform your team runs without me.</p></div>
@@ -365,14 +654,14 @@ monthly bill                                           <span class="dim">$0</spa
   <div class="offers">
     <article class="offer reveal">
       <h3>LLM Cost Audit + Router Setup</h3>
-      <p class="who">Your AI bill is the pain. Keep your providers — route them intelligently.</p>
+      <p class="who">Your AI bill is the pain. Keep your providers. Route them intelligently.</p>
       <div class="price"><span class="from">PILOT PRICE</span><span class="amt">₹24,999</span></div>
-      <p class="dur">1 WEEK · TARGET 60–90% COST CUT</p>
+      <p class="dur">1 WEEK · TARGET 60-90% COST CUT</p>
       <ul>
-        <li><b>Audit of your AI spend</b> — where the tokens actually go</li>
+        <li><b>Audit of your AI spend</b>: where the tokens actually go</li>
         <li><b>Multi-provider routing deployed</b> on your infrastructure</li>
         <li><b>Quota-aware scheduling + fallbacks</b>, ML-tuned to your traffic</li>
-        <li><b>Your own keys, always</b> — nothing resold, terms respected</li>
+        <li><b>Your own keys, always</b>: nothing resold, terms respected</li>
         <li>Usage dashboard + handover doc</li>
       </ul>
       <a class="btn" href="mailto:rohan@rohan.run.place?subject=LLM%20Cost%20Audit%20%2B%20Router%20Setup%20(pilot)">Start with the router</a>
@@ -383,27 +672,27 @@ monthly bill                                           <span class="dim">$0</spa
       <h3>Firm-in-a-Box Deployment</h3>
       <p class="who">The full platform: identity, workspaces, internal apps, observability.</p>
       <div class="price"><span class="from">PILOT PRICE</span><span class="amt">₹99,999</span></div>
-      <p class="dur">2–3 WEEKS · FREE-TIER / LOW-COST CLOUD</p>
+      <p class="dur">2-3 WEEKS · FREE-TIER / LOW-COST CLOUD</p>
       <ul>
         <li><b>SSO + RBAC</b> across every internal service</li>
         <li><b>Isolated browser workspace</b> per employee</li>
         <li><b>Internal apps</b> on a shared design system, dark + light</li>
         <li><b>Monitoring &amp; incident alerts</b> with audit trails</li>
-        <li>Deployed on free-tier or low-cost cloud — you own it</li>
+        <li>Deployed on free-tier or low-cost cloud. You own it.</li>
       </ul>
       <a class="btn primary" href="mailto:rohan@rohan.run.place?subject=Firm-in-a-Box%20Deployment%20(pilot)">Build my Firm</a>
     </article>
 
     <article class="offer reveal">
       <h3>AI Employee Onboarding</h3>
-      <p class="who">One production agent doing real work — ops, support or docs.</p>
+      <p class="who">One production agent doing real work: ops, support or docs.</p>
       <div class="price"><span class="from">PER AGENT</span><span class="amt">₹49,999</span></div>
       <p class="dur">OPTIONAL CARE PLAN ₹9,999/MO</p>
       <ul>
         <li><b>One production agent</b> scoped to a real workflow</li>
-        <li><b>Service-account identity</b> — every action attributable</li>
+        <li><b>Service-account identity</b>, so every action is attributable</li>
         <li><b>Audit trail + human approval gates</b> where they matter</li>
-        <li>Runs through the ML gateway — near-₹0 token cost</li>
+        <li>Runs through the ML gateway at near-₹0 token cost</li>
         <li>Optional care plan: tuning, patching, monthly report</li>
       </ul>
       <a class="btn" href="mailto:rohan@rohan.run.place?subject=AI%20Employee%20Onboarding">Onboard an agent</a>
@@ -415,18 +704,18 @@ monthly bill                                           <span class="dim">$0</spa
   <div class="guarantee reveal">
     <p class="kicker" style="margin-bottom:16px">Pilot guarantee</p>
     <h2>If the router doesn’t cut your AI bill by 40%, you don’t pay the balance.</h2>
-    <p>First 3 pilot clients get <b>half price</b> in exchange for a testimonial and case-study permission. And if the router doesn’t cut your AI bill by <b>at least 40% within 30 days</b>, you don’t pay the balance. That’s the deal — measured on your actual invoices.</p>
+    <p>First 3 pilot clients get <b>half price</b> in exchange for a testimonial and case-study permission. And if the router doesn’t cut your AI bill by <b>at least 40% within 30 days</b>, you don’t pay the balance. That’s the deal, measured on your actual invoices.</p>
     <a class="btn primary" href="mailto:rohan@rohan.run.place?subject=Book%20a%2020-min%20teardown">Book a 20-min teardown</a>
   </div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap">
   <div class="sec-head reveal"><p class="kicker">FAQ</p><h2>Questions, answered straight</h2></div>
-  <details><summary>Is “$0” actually real?</summary><p>For my Firm, yes: OCI free-tier nodes plus open-source components, so infra and licences both come to $0. Your deployment uses the same recipe — whether you stay at $0 depends on team size and traffic, which the teardown establishes before you commit. Larger teams pay raw compute, still with no per-seat licences.</p></details>
-  <details><summary>How can AI tokens cost ₹0 without breaking provider rules?</summary><p>Providers offer free and cheap tiers; the waste is unrouted usage hitting one paid model at full price. The gateway rotates your own accounts’ quotas intelligently, learns reset windows, and falls back gracefully. You bring your own keys — I never resell free tokens, and everything stays within each provider’s terms.</p></details>
-  <details><summary>What do the AI agents actually do?</summary><p>In my Firm: operations, incident triage, documentation and reporting — nine agents, each with its own identity and audit trail. For you, we scope one real workflow first (ops, support or docs) and onboard that agent with approval gates.</p></details>
-  <details><summary>Who owns what you deploy?</summary><p>You do — cloud account, code, data, identities and keys. It’s open source and your configuration; there’s no lock-in to me. The ₹9,999/mo care plan is optional.</p></details>
-  <details><summary>What size team is this for?</summary><p>Small teams feeling the per-seat squeeze — roughly 3–50 people: agencies, indie studios, small IT firms, startups. If you need vendor SLAs or compliance certifications out of the box, this isn’t the right fit yet.</p></details>
+  <details><summary>Is “$0” actually real?</summary><p>For my Firm, yes: OCI free-tier nodes plus open-source components, so infra and licences both come to $0. Your deployment uses the same recipe. Whether you stay at $0 depends on team size and traffic, which the teardown establishes before you commit. Larger teams pay raw compute, still with no per-seat licences.</p></details>
+  <details><summary>How can AI tokens cost ₹0 without breaking provider rules?</summary><p>Providers offer free and cheap tiers; the waste is unrouted usage hitting one paid model at full price. The gateway rotates your own accounts’ quotas intelligently, learns reset windows, and falls back gracefully. You bring your own keys, I never resell free tokens, and everything stays within each provider’s terms.</p></details>
+  <details><summary>What do the AI agents actually do?</summary><p>In my Firm: operations, incident triage, documentation and reporting: nine agents, each with its own identity and audit trail. For you, we scope one real workflow first (ops, support or docs) and onboard that agent with approval gates.</p></details>
+  <details><summary>Who owns what you deploy?</summary><p>You do: cloud account, code, data, identities and keys. It’s open source and your configuration; there’s no lock-in to me. The ₹9,999/mo care plan is optional.</p></details>
+  <details><summary>What size team is this for?</summary><p>Small teams feeling the per-seat squeeze, roughly 3-50 people: agencies, indie studios, small IT firms, startups. If you need vendor SLAs or compliance certifications out of the box, this isn’t the right fit yet.</p></details>
   <details><summary>Why half price for pilots?</summary><p>The first 3 clients trade a testimonial and case-study permission for half price. You get the platform cheap; I get proof beyond my own Firm. Once those slots fill, pilot pricing ends.</p></details>
 </div></section>
 
@@ -438,64 +727,113 @@ monthly bill                                           <span class="dim">$0</spa
 </div></section>
 
 <footer><div class="wrap foot-in">
-  <p><strong style="color:var(--ink)">The $0 Firm</strong> · Rohan · rohan.run.place — zero-licence platforms &amp; AI agent workforces for small teams.</p>
+  <p><strong style="color:var(--ink)">The $0 Firm</strong> · Rohan · rohan.run.place. Zero-licence platforms &amp; AI agent workforces for small teams.</p>
   <span class="draft">DRAFT v1 · pilot offer · for review</span>
 </div></footer>
 
 <script>
 (function(){
-  var btn=document.getElementById("themeBtn"),root=document.documentElement;
+  var root=document.documentElement;
+  root.classList.add("js");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced){document.querySelectorAll("svg").forEach(function(s){if(s.pauseAnimations)s.pauseAnimations();});}
+
+  var btn=document.getElementById("themeBtn");
   btn.addEventListener("click",function(){
     var light=root.getAttribute("data-theme")!=="light";
     root.setAttribute("data-theme",light?"light":"dark");
     btn.textContent=light?"● Dark":"☀ Light";
   });
 
-  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // marquee duplicate for seamless loop
   var track=document.getElementById("marqueeTrack");
   if(track)track.innerHTML+=track.innerHTML;
-  // progress bar
-  var bar=document.getElementById("progress");
-  function onScroll(){
-    var h=document.documentElement;
-    var max=h.scrollHeight-h.clientHeight;
-    bar.style.width=(max>0?(h.scrollTop/max)*100:0)+"%";
+
+  /* smooth progress bar + nav shadow, lerped in rAF */
+  var bar=document.getElementById("progress"),nav=document.querySelector("nav");
+  var target=0,current=0,rafId=null;
+  function progressLoop(){
+    current+=(target-current)*0.14;
+    if(Math.abs(target-current)<0.0005)current=target;
+    bar.style.transform="scaleX("+current+")";
+    rafId=(current!==target)?requestAnimationFrame(progressLoop):null;
   }
-  document.addEventListener("scroll",onScroll,{passive:true});onScroll();
-  // reveal on scroll, staggered within view
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e,i){
-      if(e.isIntersecting){e.target.style.transitionDelay=(i%3)*90+"ms";e.target.classList.add("in");io.unobserve(e.target);}
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    target=max>0?Math.min(1,Math.max(0,h.scrollTop/max)):0;
+    if(nav)nav.classList.toggle("scrolled",h.scrollTop>12);
+    if(reduced){current=target;bar.style.transform="scaleX("+current+")";return;}
+    if(!rafId)rafId=requestAnimationFrame(progressLoop);
+  }
+  document.addEventListener("scroll",onScroll,{passive:true});
+  window.addEventListener("resize",onScroll,{passive:true});onScroll();
+
+  /* reveal on scroll: staggered among siblings, settled after entrance */
+  var reveals=document.querySelectorAll(".reveal");
+  function settle(el){
+    el.addEventListener("animationend",function(){
+      el.classList.add("settled");el.style.animationDelay="";
     });
-  },{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
-  // animated counters
+    setTimeout(function(){el.classList.add("settled");el.style.animationDelay="";},1900);
+  }
+  if(reduced||!("IntersectionObserver" in window)){
+    reveals.forEach(function(el){el.classList.add("in","settled");});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var sibs=e.target.parentElement?Array.prototype.filter.call(e.target.parentElement.children,function(c){return c.classList&&c.classList.contains("reveal");}):[];
+        var idx=Math.max(0,sibs.indexOf(e.target));
+        e.target.style.animationDelay=Math.min(idx,5)*110+"ms";
+        e.target.classList.add("in");settle(e.target);io.unobserve(e.target);
+      });
+    },{threshold:0,rootMargin:"0px 0px 280px 0px"});
+    reveals.forEach(function(el){io.observe(el);});
+  }
+
+  /* counters, ease-out expo */
   function count(el){
-    var target=+el.getAttribute("data-count");
-    if(reduced){el.textContent=target;return;}
-    var start=null;
+    var end=+el.getAttribute("data-count");
+    if(reduced){el.textContent=end;return;}
+    var start=null,dur=1700;
     function tick(t){
       if(!start)start=t;
-      var p=Math.min((t-start)/1100,1);
-      el.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+      var p=Math.min((t-start)/dur,1);
+      var eased=p===1?1:1-Math.pow(2,-10*p);
+      el.textContent=Math.round(end*eased);
       if(p<1)requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
   }
-  var cio=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target);}});
-  },{threshold:.5});
-  document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el);});
-  // hover tilt
-  if(!reduced&&window.matchMedia("(pointer:fine)").matches){
-    document.querySelectorAll(".tilt").forEach(function(card){
-      card.addEventListener("pointermove",function(ev){
-        var r=card.getBoundingClientRect();
-        var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
-        card.style.transform="perspective(900px) rotateY("+(x*5)+"deg) rotateX("+(-y*5)+"deg)";
+  if("IntersectionObserver" in window){
+    var cio=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target);}});
+    },{threshold:.5});
+    document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el);});
+  }else{
+    document.querySelectorAll("[data-count]").forEach(count);
+  }
+
+  /* smooth FAQ open/close */
+  if(!reduced){
+    document.querySelectorAll("details").forEach(function(d){
+      var summary=d.querySelector("summary");
+      summary.addEventListener("click",function(ev){
+        if(!d.animate)return;
+        ev.preventDefault();
+        var startH=d.offsetHeight;
+        if(d.open){
+          var endH=summary.offsetHeight;
+          d.style.overflow="hidden";
+          var anim=d.animate([{height:startH+"px"},{height:endH+"px"}],{duration:380,easing:"cubic-bezier(.22,1,.36,1)"});
+          anim.onfinish=function(){d.open=false;d.style.overflow="";};
+        }else{
+          d.open=true;
+          var fullH=d.offsetHeight;
+          d.style.overflow="hidden";
+          var anim2=d.animate([{height:startH+"px"},{height:fullH+"px"}],{duration:460,easing:"cubic-bezier(.22,1,.36,1)"});
+          anim2.onfinish=function(){d.style.overflow="";};
+        }
       });
-      card.addEventListener("pointerleave",function(){card.style.transform="";});
     });
   }
 })();
