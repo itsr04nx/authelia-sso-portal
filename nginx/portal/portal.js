@@ -220,7 +220,7 @@ Error generating stack: `+a.message+`
                   <span>Email Address</span>
                 </div>
                 <div class="sec-field-val" id="sec-field-email-val">${N($)||"—"}</div>
-              `,mt().then(L=>{const tt=document.getElementById("sec-field-email-val"),_t=L&&L.lldap&&L.lldap.profile&&L.lldap.profile.email||L&&L.sso&&L.sso.remote_email||"";tt&&_t&&(tt.textContent.trim()==="—"||!tt.textContent.trim())&&(tt.textContent=_t)}).catch(()=>{})}else K.includes("Password:")&&(z.dataset.enhanced="true",z.className+=" sec-field-row",z.innerHTML=`
+              `,mt().then(L=>{const tt=document.getElementById("sec-field-email-val"),_t=L&&L.lldap&&L.lldap.profile&&L.lldap.profile.email||L&&L.sso&&L.sso.remote_email||"";tt&&_t&&(tt.textContent.trim()==="—"||!tt.textContent.trim())&&(tt.textContent=_t)}).catch(()=>{})}else K.includes("Password".concat(":"))&&(z.dataset.enhanced="true",z.className+=" sec-field-row",z.innerHTML=`
                 <div class="sec-field-label">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
