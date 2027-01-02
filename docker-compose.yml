@@ -24,7 +24,7 @@ services:
   redis:
     image: redis:7-alpine
     container_name: authelia-redis
-    command: ["redis-server", "--bind", "0.0.0.0", "--requirepass", "StrongRedisPassword123!", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--save", "900", "1"]
+    command: ["redis-server", "--bind", "0.0.0.0", "--requirepass", "StrongRedisPassword123!", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
     restart: unless-stopped
     volumes:
       - ./data/redis:/data
@@ -136,19 +136,7 @@ services:
       authelia_default:
         ipv4_address: 172.18.0.6
 
-  snappymail:
-    image: djmaze/snappymail:latest
-    container_name: snappymail
-    restart: unless-stopped
-    expose:
-      - "8888"
-    volumes:
-      - ./data/snappymail:/var/lib/snappymail
-    depends_on:
-      - mailserver
-    networks:
-      authelia_default:
-        ipv4_address: 172.18.0.8
+  # snappymail relocated to micro-2 (/opt/snappymail) 2027-01-02; nginx proxies to 100.107.161.3:8888
 
   nginx:
     image: nginx:alpine
@@ -177,7 +165,6 @@ services:
       - authelia
       - lldap
       - mailserver
-      - snappymail
 
 networks:
   authelia_default:
